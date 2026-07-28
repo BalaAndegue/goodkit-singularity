@@ -1,0 +1,10 @@
+(library
+ (name goodkit)
+ (public_name goodkit)
+ (modules goodkit)
+ (foreign_stubs
+  (language c)
+  (names libgoodkit_stubs))
+ (libraries posix-time2 core core_unix.linux_ext analyze_disk)
+ (preprocess
+  (pps ppx_deriving.show)))

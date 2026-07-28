@@ -1,0 +1,7 @@
+(library
+ (name replay_disk)
+ (public_name replay_disk)
+ (modules replay_disk)
+ (preprocess
+  (pps ppx_deriving.show))
+ (libraries posix-time2))

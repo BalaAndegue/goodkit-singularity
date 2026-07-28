@@ -1,0 +1,7 @@
+image: "docker.io/nixos/nix"
+
+test_build:
+  script:
+    - echo "experimental-features = nix-command flakes" > /etc/nix/nix.conf 
+    - nix build
+

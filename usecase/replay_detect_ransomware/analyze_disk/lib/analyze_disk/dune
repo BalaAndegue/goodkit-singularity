@@ -1,0 +1,6 @@
+(library
+ (name analyze_disk)
+ (public_name analyze_disk)
+ (modules analyze_disk)
+ (preprocess
+  (pps ppx_deriving.show)))

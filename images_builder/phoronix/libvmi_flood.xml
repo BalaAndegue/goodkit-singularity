@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--Phoronix Test Suite v10.8.5-->
+<PhoronixTestSuite>
+  <SuiteInformation>
+    <Title>light</Title>
+    <Version>1.0.0</Version>
+    <TestType>System</TestType>
+    <Description>light bench nginx to test vmobs and libvmi</Description>
+    <Maintainer>Krakos</Maintainer>
+  </SuiteInformation>
+  <Execute>
+    <Test>pts/compress-zstd-1.6.0</Test>
+    <Arguments>-b12</Arguments>
+    <Description>Compression Level: 12</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/build-linux-kernel-1.17.1</Test>
+    <Arguments>defconfig</Arguments>
+    <Description>Build: defconfig</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/fio-2.2.0</Test>
+    <Arguments>randread io_uring 1 4k 1</Arguments>
+    <Description>Type: Random Read - Engine: IO_uring - Direct: Yes - Block Size: 4KB - Job Count: 1 - Disk Target: Default Test Directory</Description>
+  </Execute>
+</PhoronixTestSuite>

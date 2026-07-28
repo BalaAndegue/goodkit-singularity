@@ -1,0 +1,8 @@
+(library
+ (name disk_rw)
+ (public_name disk_rw)
+ (modules disk_rw)
+ (foreign_stubs
+  (language c)
+  (names odirect_stubs))
+ (libraries replay_disk))

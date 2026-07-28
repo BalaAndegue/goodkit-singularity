@@ -1,0 +1,15 @@
+(executables
+ (public_names
+  goodkit_detector
+  goodkit_detector_stream
+  trace_analysis
+  trace_detector
+  trace_replay)
+ (names
+  goodkit_detector
+  goodkit_detector_stream
+  trace_analysis
+  trace_detector
+  trace_replay)
+ (package ransomwares_tools)
+ (libraries analyze_disk replay_disk ransap classifier mycsv disk_rw goodkit))

@@ -1,0 +1,58 @@
+(lang dune 3.17)
+
+(name analyze_disk)
+
+(generate_opam_files true)
+
+(source
+ (github username/reponame))
+
+(authors "Pisenti Teo <teo.pisenti@irit.fr>")
+
+(maintainers "Pisenti Teo <teo.pisenti@irit.fr>")
+
+(license LICENSE)
+
+(documentation https://url/to/documentation)
+
+(package
+ (name analyze_disk)
+ (synopsis "A short synopsis")
+ (description "A longer description")
+ (depends ocaml ppx_deriving)
+ (tags
+  ("add topics" "to describe" your project)))
+
+(package
+ (name replay_disk)
+ (synopsis "A short synopsis")
+ (description "A longer description")
+ (depends ocaml ppx_deriving)
+ (tags
+  ("add topics" "to describe" your project)))
+
+(package
+ (name disk_rw)
+ (synopsis "A short synopsis")
+ (description "A longer description")
+ (depends ocaml)
+ (tags
+  ("add topics" "to describe" your project)))
+
+(package
+ (name goodkit)
+ (synopsis "A short synopsis")
+ (description "A longer description")
+ (depends ocaml posix-time2 core core_unix ppx_deriving analyze_disk)
+ (tags
+  ("add topics" "to describe" your project)))
+
+(package
+ (name ransomwares_tools)
+ (synopsis "A short synopsis")
+ (description "A longer description")
+ (depends ocaml analyze_disk replay_disk disk_rw goodkit)
+ (tags
+  ("add topics" "to describe" your project)))
+
+; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--Phoronix Test Suite v10.8.5-->
+<PhoronixTestSuite>
+  <SuiteInformation>
+    <Title>light</Title>
+    <Version>1.0.0</Version>
+    <TestType>System</TestType>
+    <Description>light bench nginx to test vmobs and libvmi</Description>
+    <Maintainer>Krakos</Maintainer>
+  </SuiteInformation>
+  <Execute>
+    <Test>pts/nginx-3.0.1</Test>
+    <Arguments>-c 500</Arguments>
+    <Description>Connections: 500</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/rocksdb-1.7.0</Test>
+    <Arguments>--benchmarks="readrandomwriterandom"</Arguments>
+    <Description>Test: Read Random Write Random</Description>
+  </Execute>
+</PhoronixTestSuite>

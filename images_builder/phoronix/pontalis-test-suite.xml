@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<!--Phoronix Test Suite v10.8.5-->
+<PhoronixTestSuite>
+  <SuiteInformation>
+    <Title>pontalis</Title>
+    <Version>1.0.0</Version>
+    <TestType>System</TestType>
+    <Description>bench to test vmobs and libvmi</Description>
+    <Maintainer>Krakos</Maintainer>
+  </SuiteInformation>
+  <Execute>
+    <Test>pts/nginx-3.0.1</Test>
+    <Arguments>-c 1</Arguments>
+    <Description>Connections: 1</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/compress-7zip-1.12.0</Test>
+  </Execute>
+  <Execute>
+    <Test>pts/compress-zstd-1.6.0</Test>
+    <Arguments>-b12</Arguments>
+    <Description>Compression Level: 12</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/build-linux-kernel-1.17.1</Test>
+    <Arguments>defconfig</Arguments>
+    <Description>Build: defconfig</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/rocksdb-1.7.0</Test>
+    <Arguments>--benchmarks="readrandomwriterandom"</Arguments>
+    <Description>Test: Read Random Write Random</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/pgbench-1.16.0</Test>
+    <Arguments>-s 1000 -c 100</Arguments>
+    <Description>Scaling Factor: 1000 - Clients: 100 - Mode: Read Write</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/fio-2.2.0</Test>
+    <Arguments>randread io_uring 1 4k 1</Arguments>
+    <Description>Type: Random Read - Engine: IO_uring - Direct: Yes - Block Size: 4KB - Job Count: 1 - Disk Target: Default Test Directory</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/iperf-1.2.0</Test>
+    <Arguments>-c localhost -p 5201 -t 60  -P 1</Arguments>
+    <Description>Server Address: localhost - Server Port: 5201 - Duration: 60 Seconds - Test: TCP - Parallel: 1</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/spark-1.0.1</Test>
+    <Arguments>-r 1000000 -p 500</Arguments>
+    <Description>Row Count: 1000000 - Partitions: 500</Description>
+  </Execute>
+  <Execute>
+    <Test>system/wireguard-1.0.1</Test>
+  </Execute>
+  <Execute>
+    <Test>pts/openssl-3.6.0</Test>
+    <Arguments>sha256</Arguments>
+    <Description>Algorithm: SHA256</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/npb-1.4.5</Test>
+    <Arguments>bt.C</Arguments>
+    <Description>Test / Class: BT.C</Description>
+  </Execute>
+  <Execute>
+    <Test>system/gimp-1.1.3</Test>
+    <Arguments>resize</Arguments>
+    <Description>Test: resize</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/build-llvm-1.6.0</Test>
+    <Description>Build System: Unix Makefiles</Description>
+  </Execute>
+  <Execute>
+    <Test>pts/build-gcc-1.5.0</Test>
+    <Description>Time To Compile</Description>
+  </Execute>
+</PhoronixTestSuite>
