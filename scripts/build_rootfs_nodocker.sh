@@ -32,9 +32,8 @@ build_one() {
 
   case "$name" in
     guest-bloated)
-      # Keep guest alive without interactive bash (no TTY needed for campaign)
-      sed 's/^bash$/echo "guest ready"; while true; do sleep 3600; done/' \
-        "$srcdir/init.sh" > "$stage/init.sh"
+      # init.sh de campagne (insmod + sg_marker + kill -59 + sleep)
+      cp -f "$srcdir/init.sh" "$stage/init.sh"
       chmod a+x "$stage/init.sh"
       cp -f "$srcdir"/*.ko "$stage/" 2>/dev/null || true
       ;;

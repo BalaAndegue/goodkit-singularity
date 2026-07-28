@@ -50,5 +50,6 @@ observers:
     boot-source:
       kernel_image_path: ../linux-6.18/vmlinux
       boot_args: console=ttyS0 reboot=k panic=1 pci=off init=/init.sh USE_CASE_ROOTKIT_SINGULARITY 0 1
+      # mode 1 = heuristiques + detection marqueur sg_marker (campagne kill -59)
     machine-config: *observer_machine_cfg
     observer-transporter: *observer_transporter

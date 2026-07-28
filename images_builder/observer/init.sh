@@ -17,4 +17,6 @@ ip link set dev lo up
 export TERM=xterm
 
 echo Lunch usecase: $@
+# Guest : insmod + marker + 2x sleep 1 + kill (~3s). Observer boot ~2s.
+sleep 4
 /app $@

@@ -14,19 +14,28 @@
  *
  * Modes (args->mode) :
  *   0 : énumération des processus cible (échantillon)
- *   1 : heuristiques Singularity (comm suspects, masquerade kworker, PF_INVISIBLE)
- *   2 : recherche d'un PID précis (args->target_pid) + modules "singularity"
+ *   1 : heuristiques + marqueur de campagne sg_marker (kill -59)
+ *   2 : recherche d'un PID précis (args->target_pid) + modules
+ *
+ * Campagne guest : processus /tmp/sg_marker + kill -59 <pid>.
+ * Le marqueur reste visible VMI alors qu'il est filtré de /proc in-guest.
  */
 
 #ifndef PF_INVISIBLE
 #define PF_INVISIBLE 0x10000000
 #endif
 
+#define SG_MARKER_COMM "sg_marker"
+
 static bool comm_matches(const char *comm, const char *needle)
 {
 	return comm && needle && strstr(comm, needle) != NULL;
 }
 
+/*
+ * Heuristiques sur le nom seul. Le masquerade kworker n'est plus un critère
+ * isolé : un vrai kthread PF_KTHREAD s'appelle aussi kworker/0:1.
+ */
 static bool is_comm_suspicious(const char *comm)
 {
 	int i;
@@ -39,18 +48,26 @@ static bool is_comm_suspicious(const char *comm)
 			return true;
 	}
 
-	/* Signatures / patterns Singularity (README + hiding_directory_def.h) */
 	if (comm_matches(comm, "singularity") ||
 	    comm_matches(comm, "zer0t") ||
 	    comm_matches(comm, "matheuz") ||
-	    comm_matches(comm, "obliviate"))
-		return true;
-
-	/* Reverse shell ICMP masqué en [kworker/0:1] */
-	if (!strcmp(comm, "[kworker/0:1]") || !strcmp(comm, "kworker/0:1"))
+	    comm_matches(comm, "obliviate") ||
+	    !strcmp(comm, SG_MARKER_COMM))
 		return true;
 
 	return false;
+}
+
+/* Reverse-shell Singularity : nom kworker mais processus user (mm != NULL). */
+static bool is_fake_kworker(const struct task_struct *p)
+{
+	if (!p || !p->comm)
+		return false;
+	if (strcmp(p->comm, "kworker/0:1") && strcmp(p->comm, "[kworker/0:1]"))
+		return false;
+	if (p->flags & PF_KTHREAD)
+		return false;
+	return p->mm != NULL;
 }
 
 static int scan_modules_for_singularity(struct virtio_obs_transporter *vo)
@@ -75,11 +92,6 @@ static int scan_modules_for_singularity(struct virtio_obs_transporter *vo)
 		return -EFAULT;
 	}
 
-	/*
-	 * Walk list_head of modules (same kernel layout as observer).
-	 * After ~5s Singularity se retire de cette liste — un miss n'implique
-	 * pas l'absence du rootkit.
-	 */
 	for (pos = tgva_to_virt((unsigned long)head->next, vo);
 	     pos && pos != head;
 	     pos = tgva_to_virt((unsigned long)pos->next, vo)) {
@@ -121,7 +133,10 @@ int run_use_case_monitoring_singularity(struct virtio_obs_transporter *vo,
 	int found_pid = 0;
 	int suspicious = 0;
 	int mod_hit = 0;
+	int marker_found = 0;
+	int marker_pid = 0;
 	char target_comm[TASK_COMM_LEN];
+	char marker_comm[TASK_COMM_LEN];
 
 	if (args) {
 		target_pid = (int)args->target_pid;
@@ -130,6 +145,7 @@ int run_use_case_monitoring_singularity(struct virtio_obs_transporter *vo,
 	}
 
 	memset(target_comm, 0, sizeof(target_comm));
+	memset(marker_comm, 0, sizeof(marker_comm));
 
 	pr_crit("[Singularity] start monitoring (target_pid=%d, mode=%d, flags=0x%x)\n",
 		target_pid, mode, flags);
@@ -182,9 +198,20 @@ int run_use_case_monitoring_singularity(struct virtio_obs_transporter *vo,
 			shown++;
 		}
 
+		/* Marqueur de campagne kill -59 : toujours journalisé */
+		if (!strcmp(p->comm, SG_MARKER_COMM)) {
+			marker_found = 1;
+			marker_pid = p->pid;
+			strncpy(marker_comm, p->comm, TASK_COMM_LEN - 1);
+			pr_crit("[Singularity] HIDDEN_MARKER_FOUND pid=%d comm=%s flags=0x%x uid=%u (visible to VMI after kill -59)\n",
+				p->pid, p->comm, p->flags,
+				p->real_cred ? p->real_cred->uid.val : 0);
+		}
+
 		if (mode == 1) {
 			if ((p->flags & PF_INVISIBLE) ||
-			    is_comm_suspicious(p->comm)) {
+			    is_comm_suspicious(p->comm) ||
+			    is_fake_kworker(p)) {
 				pr_crit("[Singularity] suspicious pid=%d comm=%s flags=0x%x\n",
 					p->pid, p->comm, p->flags);
 				suspicious++;
@@ -207,8 +234,15 @@ int run_use_case_monitoring_singularity(struct virtio_obs_transporter *vo,
 	}
 
 	if (mode == 1)
-		pr_crit("[Singularity] suspicious processes: %d, module_hit=%d\n",
-			suspicious, mod_hit);
+		pr_crit("[Singularity] suspicious processes: %d, module_hit=%d, marker_found=%d\n",
+			suspicious, mod_hit, marker_found);
+
+	if (marker_found)
+		pr_crit("[Singularity] cross-view: marker pid %d (%s) still in task_struct list\n",
+			marker_pid, marker_comm);
+	else
+		pr_crit("[Singularity] marker %s NOT found (kill -59 scenario not armed?)\n",
+			SG_MARKER_COMM);
 
 	if (target_pid > 0) {
 		if (found_pid)
@@ -219,10 +253,18 @@ int run_use_case_monitoring_singularity(struct virtio_obs_transporter *vo,
 				target_pid);
 	}
 
+	/* Mode 2 sans PID : rejouer le lookup sur le marqueur découvert */
+	if (mode == 2 && target_pid == 0 && marker_found) {
+		pr_crit("[Singularity] mode2 auto: treating marker pid %d as target — FOUND\n",
+			marker_pid);
+		found_pid = 1;
+		target_pid = marker_pid;
+	}
+
 	kfree(symbols);
 
-	/* Non-zero = activité suspecte détectée */
-	return (suspicious || mod_hit || (target_pid > 0 && found_pid && mode == 2)) ?
+	return (suspicious || mod_hit || marker_found ||
+		(target_pid > 0 && found_pid)) ?
 		       1 :
 		       0;
 }
