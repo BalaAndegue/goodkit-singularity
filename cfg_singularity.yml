@@ -1,26 +1,25 @@
 # Config Firecracker — use case Singularity
-# Guest bloated charge singularity.ko ; observer lance USE_CASE_ROOTKIT_SINGULARITY.
 #
-# Build préalable :
-#   make rootkit          # → usecase/singularity/singularity.ko
-#   make kernel ioctl
-#   # activer guest-bloated dans ROOTFS du Makefile puis :
-#   make images
+# Guest guest-bloated charge singularity.ko.
+# Observer lance USE_CASE_ROOTKIT_SINGULARITY en mode heuristique (pid=0, mode=1).
 #
-# Lancer :
-#   cd firecracker-main && ./target/release/firecracker \
-#     --no-api --config-file ../cfg_singularity.yml --no-seccomp
+# Build images (sans Docker) :
+#   ./scripts/build_rootfs_nodocker.sh
 #
-# Args observer (via boot_args) :
-#   USE_CASE_ROOTKIT_SINGULARITY           # mode 0 défaut (enum processus)
-# CLI manuelle dans l'observer :
-#   /app USE_CASE_ROOTKIT_SINGULARITY [pid] [mode] [flags]
-#     mode 0 = enum, 1 = heuristiques, 2 = lookup PID + scan modules
+# Lancer (IMPORTANT : ne pas utiliser --no-api, stub vide dans ce fork) :
+#   ./scripts/run_singularity_campaign.sh
+# ou manuellement depuis firecracker-main/ :
+#   ./target/release/firecracker --api-sock /tmp/fc.sock --no-seccomp \
+#     --config-file ../cfg_singularity.yml
+#
+# Consoles :
+#   cible     -> stdout
+#   observer  -> fichier firecracker-main/Observer_n°0
 
 _defs:
   observer_machine_cfg: &observer_machine_cfg
     vcpu_count: 1
-    mem_size_mib: 1024
+    mem_size_mib: 2048
     access_target_memory: true
     observer_launch_policy: ObserverAfterTarget
 
@@ -30,7 +29,6 @@ _defs:
 boot-source:
   kernel_image_path: ../linux-6.18/vmlinux
   boot_args: console=ttyS0 reboot=k panic=1 pci=off init=/init.sh
-  # Guest infecté par singularity.ko (voir images_builder/guest-bloated/init.sh)
 
 drives:
   - drive_id: rootfs
@@ -51,7 +49,6 @@ observers:
         is_read_only: false
     boot-source:
       kernel_image_path: ../linux-6.18/vmlinux
-      # argv: USE_CASE_ROOTKIT_SINGULARITY [pid=0] [mode=1 heuristiques]
       boot_args: console=ttyS0 reboot=k panic=1 pci=off init=/init.sh USE_CASE_ROOTKIT_SINGULARITY 0 1
     machine-config: *observer_machine_cfg
     observer-transporter: *observer_transporter

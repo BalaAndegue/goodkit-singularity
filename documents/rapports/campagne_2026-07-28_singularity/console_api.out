@@ -1,0 +1,33 @@
+2026-07-28T15:07:01.246659257 [anonymous-instance:main] Running Firecracker v1.5.0
+[FIRECRACKER] Observer launch policy set (updated) to: ObserverWithTarget
+[FIRECRACKER] Observer launch policy set (updated) to: ObserverAfterTarget
+Target memory size: 1024MBytes Region: Start = 0x78b2f83ff000, Size = 1073741824 bytes
+Observer memory size: 1024MBytes Region Start = 0x78b2b83fd000, Size = 1073741824 bytes
+Parsed VM resources from JSON in 1590 µs
+TARGET POLICY ObserverAfterTarget
+[FIRECRACKER] Target VM built in 97449 µs
+Before linking Observer mem descriptor : [
+    ObserverMemoryRegionDescriptor {
+        start: 0x78b2b83fd000,
+        size: 0x40000000,
+        flags: 0x4002,
+    },
+], and target mem descriptor : TargetMemoryRegionDescriptor {
+    start: 0x78b2f83ff000,
+    size: 0x40000000,
+    flags: 0x4002,
+}
+Warning: observer created with empty ACL, mapping all target memory
+[FIRECRACKER] creating observer controller
+[FIRECRACKER] Observer config probe initialzation... 
+[FIRECRACKER] VMM thread: Reboot timer: 171563 µs
+[FIRECRACKER] Observer 0 built in 74443 µs
+[FIRECRACKER] Here are the symbols sizesSymbolsSize {
+    symbol_names_size: 2723054,
+    symbol_table_size: 4822816,
+}
+[FIRECRACKER] Sercurity setup received
+[FIRECRACKER] Sercurity received: addr: 69730304 size: 8192
+[FIRECRACKER] Sercurity access to mem slice guest_whitelist
+REQ from REQUEST_SETUP_ALLOWED_FUNCTION: VolatileSlice { addr: 0x78b2bc67d000, size: 8192, bitmap: None, mmap: None }
+[FIRECRACKER] VMM thread: Stopping target from API

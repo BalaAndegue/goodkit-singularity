@@ -1,0 +1,20 @@
+2026-07-28T15:08:11.548687273 [anonymous-instance:main] Running Firecracker v0.1.0
+2026-07-28T15:08:11.548752523 [anonymous-instance:main] running using the api
+2026-07-28T15:08:11.623578396 [anonymous-instance:-] Artificially kick devices.
+2026-07-28T15:08:11.624514373 [anonymous-instance:-] Successfully built and booted target
+2026-07-28T15:08:11.627898798 [anonymous-instance:-] boot command Cmdline { boot_args: "console=ttyS0 reboot=k panic=1 pci=off init=/init.sh USE_CASE_ROOTKIT_SINGULARITY 0 1 memmap=1024M$0x40000000 virtio_observer_transporter.target_mem_regions=0x40000000$0x40000000$0x0", init_args: "", capacity: 2048 }
+2026-07-28T15:08:11.627956768 [anonymous-instance:-] region: None
+
+2026-07-28T15:08:11.721569189 [anonymous-instance:-] VCPUs started successfully on observer VM.
+2026-07-28T15:08:11.722046047 [anonymous-instance:-] Artificially kick devices.
+2026-07-28T15:08:11.722089867 [anonymous-instance:-] Resuming Observer
+2026-07-28T15:08:11.722208568 [anonymous-instance:-] Successfully started microvm that was configured from one single json
+2026-07-28T15:08:12.736491091 [anonymous-instance:target_fc_vcpus 0] Failed to trigger i8042 kbd interrupt (disabled by guest OS)
+2026-07-28T15:08:12.754537420 [anonymous-instance:target_fc_vcpus 0] Failed to trigger i8042 kbd interrupt (disabled by guest OS)
+2026-07-28T15:08:12.803321225 [anonymous-instance:obs_fc_vcpus 0] Received acknowledge request for unknown feature: 100000000
+2026-07-28T15:08:13.789145005 [anonymous-instance:obs_fc_vcpus 0] Failed to trigger i8042 kbd interrupt (disabled by guest OS)
+2026-07-28T15:08:13.841017427 [anonymous-instance:obs_fc_vcpus 0] Failed to trigger i8042 kbd interrupt (disabled by guest OS)
+2026-07-28T15:08:15.449481151 [anonymous-instance:-] The Vmm is stopping.
+2026-07-28T15:08:15.449748326 [anonymous-instance:main] setting membrane exit field to true
+2026-07-28T15:08:15.449767812 [anonymous-instance:main] Observer is stopping.
+2026-07-28T15:08:15.473276994 [anonymous-instance:main] Firecracker exited successfully
