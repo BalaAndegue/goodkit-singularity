@@ -17,25 +17,32 @@ static asmlinkage long (*orig_openat32_compat)(const struct pt_regs *);
 
 static notrace bool is_hidden_proc_path(const char __user *pathname)
 {
-    char buf[PATH_BUF_SIZE];
+    char *buf;
     long copied;
     char pid_buf[16] = {0};
     int i = 0, pid;
+    bool hidden = false;
+    const char *after;
 
-    if (!pathname)
+    if (!pathname || !access_ok(pathname, 1))
+        return false;
+
+    /* kmalloc: HARDENED_USERCOPY rejects some stack destinations in notrace hooks */
+    buf = kmalloc(PATH_BUF_SIZE, GFP_ATOMIC);
+    if (!buf)
         return false;
 
     memset(buf, 0, PATH_BUF_SIZE);
     copied = strncpy_from_user(buf, pathname, PATH_BUF_SIZE - 1);
     if (copied < 0)
-        return false;
+        goto out;
 
     buf[PATH_BUF_SIZE - 1] = '\0';
 
     if (strncmp(buf, "/proc/", 6) != 0)
-        return false;
+        goto out;
 
-    const char *after = buf + 6;
+    after = buf + 6;
     while (i < (int)sizeof(pid_buf) - 1 &&
            after[i] &&
            after[i] != '/' &&
@@ -46,12 +53,15 @@ static notrace bool is_hidden_proc_path(const char __user *pathname)
     pid_buf[i] = '\0';
 
     if (i == 0)
-        return false;
+        goto out;
 
     if (kstrtoint(pid_buf, 10, &pid) < 0)
-        return false;
+        goto out;
 
-    return is_hidden_pid(pid);
+    hidden = is_hidden_pid(pid);
+out:
+    kfree(buf);
+    return hidden;
 }
 
 static notrace asmlinkage long hook_openat(const struct pt_regs *regs)

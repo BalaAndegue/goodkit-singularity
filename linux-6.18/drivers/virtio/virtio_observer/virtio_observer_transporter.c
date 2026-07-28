@@ -76,6 +76,17 @@ char* symbol_names;
 __u64 nb_symbols;
 
 struct symbol_entry* symbol_table;
+
+/*
+ * MAX_PAGE_ORDER is 10 on this kernel (4 MiB max contiguous __get_free_pages).
+ * The full kallsyms dump needs ~2.7 MiB + ~4.8 MiB, so order-11 alloc WARN+fails.
+ * BSS in the kernel image is physically contiguous in the guest, so virt_to_phys
+ * works and Firecracker can write the tables into these backings.
+ */
+#define OBS_SYM_NAMES_BACKING_SZ	(4u * 1024u * 1024u)
+#define OBS_SYM_TABLE_BACKING_SZ	(8u * 1024u * 1024u)
+static char obs_sym_names_backing[OBS_SYM_NAMES_BACKING_SZ] __aligned(PAGE_SIZE);
+static u8 obs_sym_table_backing[OBS_SYM_TABLE_BACKING_SZ] __aligned(PAGE_SIZE);
 struct mm_struct* target_init_mm;
 struct qnode *target_qnodes;
 __u64 target_qnodes_tgva;		/* per-cpu base TGVA of qnodes symbol (before per_cpu_offset) */
@@ -1686,18 +1697,23 @@ static int request_symbol_table(struct virtio_obs_transporter* vo, struct symbol
   symbol_table_addrs = (struct symbol_addrs*) kzalloc(sizeof(struct symbol_addrs), GFP_KERNEL);
 
 
-  //need make assert order (size) inferior to max order
-  // sym_sizes->symbol_table_size = sym_sizes->symbol_table_size>>1;
-  // sym_sizes->symbol_names_size= sym_sizes->symbol_names_size>>1;
+  pr_crit("###########try alloc %lld and %lld (bss backing %u/%u, max_order=%d)\n",
+	  sym_sizes->symbol_names_size, sym_sizes->symbol_table_size,
+	  OBS_SYM_NAMES_BACKING_SZ, OBS_SYM_TABLE_BACKING_SZ, MAX_PAGE_ORDER);
 
-  pr_crit("###########try alloc %lld and %lld at %d %d\n",sym_sizes->symbol_names_size,sym_sizes->symbol_table_size,get_order(sym_sizes->symbol_names_size),get_order(sym_sizes->symbol_table_size));
-
-  symbol_names = (char*) __get_free_pages(GFP_KERNEL|__GFP_ZERO, get_order(sym_sizes->symbol_names_size));
-  symbol_table = (struct symbol_entry*) __get_free_pages(GFP_KERNEL|__GFP_ZERO, get_order(sym_sizes->symbol_table_size));
-
-  if(!request || !symbol_table_addrs || !symbol_names || !symbol_table || !out) {
+  if (!request || !symbol_table_addrs || !out)
     return -ENOMEM;
+
+  if (sym_sizes->symbol_names_size > OBS_SYM_NAMES_BACKING_SZ ||
+      sym_sizes->symbol_table_size > OBS_SYM_TABLE_BACKING_SZ) {
+    pr_crit("########### symbol tables too large for BSS backing\n");
+    return -E2BIG;
   }
+
+  memset(obs_sym_names_backing, 0, sym_sizes->symbol_names_size);
+  memset(obs_sym_table_backing, 0, sym_sizes->symbol_table_size);
+  symbol_names = obs_sym_names_backing;
+  symbol_table = (struct symbol_entry *)obs_sym_table_backing;
 
   symbol_table_addrs->symbol_names_addr = virt_to_phys(symbol_names);
   symbol_table_addrs->symbol_table_addr = virt_to_phys(symbol_table);
