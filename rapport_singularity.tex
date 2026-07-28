@@ -1,0 +1,272 @@
+% -*- latex -*-
+\documentclass[11pt,a4paper]{article}
+
+% =========================================================
+% PACKAGES TYPOGRAPHIQUES & STRUCTURE
+% =========================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm, headheight=14pt}
+
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{lmodern}
+\usepackage{microtype} % Améliore grandement le rendu des blocs de texte
+\usepackage{csquotes}
+\usepackage{float}
+\usepackage{booktabs}  % Tableaux professionnels
+\usepackage{xurl}      % Découpe propre des longues URL
+\usepackage{fancyhdr}  % Gestion professionnelle des en-têtes/pieds
+\usepackage{lastpage}  % Pour afficher "Page X sur Y"
+
+% Police moderne et épurée pour le code
+\usepackage[scaled=0.9]{inconsolata}
+
+% =========================================================
+% CONFIGURATION DES EN-TÊTES ET PIEDS DE PAGE
+% =========================================================
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small \textit{GoodKit --- Use case `Singularity`}}
+\rhead{\small \textit{Rapport d'État d'Avancement}}
+\rfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\lfoot{\small \textit{Laboratoire BÉTALAB}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% =========================================================
+% CONFIGURATION DES COULEURS ET DES CODES (LISTINGS)
+% =========================================================
+\usepackage{xcolor}
+\usepackage{listings}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{coderule}{RGB}{218, 222, 225}
+\definecolor{keywordcolor}{RGB}{8, 80, 153}
+\definecolor{commentcolor}{RGB}{90, 115, 90}
+\definecolor{stringcolor}{RGB}{150, 35, 35}
+\definecolor{numbercolor}{RGB}{140, 140, 140}
+
+\lstdefinestyle{goodkitstyle}{
+backgroundcolor=\color{codebg},
+frame=single,
+rulecolor=\color{coderule},
+basicstyle=\ttfamily\small,
+columns=flexible,
+keywordstyle=\color{keywordcolor}\bfseries,
+commentstyle=\color{commentcolor}\itshape,
+stringstyle=\color{stringcolor},
+numbers=left,
+numberstyle=\tiny\color{numbercolor},
+stepnumber=1,
+numbersep=10pt,
+showspaces=false,
+showstringspaces=false,
+showtabs=false,
+breaklines=true,
+breakatwhitespace=true,
+tabsize=4,
+captionpos=b,
+xleftmargin=12pt,
+framexleftmargin=4pt
+}
+
+\lstset{style=goodkitstyle, language=C}
+
+% =========================================================
+% HYPERREF (Toujours en dernier)
+% =========================================================
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% =========================================================
+% DESIGN DES TITRES DE SECTIONS
+% =========================================================
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}[{\titlerule[0.2pt]}]
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+% =========================================================
+% INFORMATIONS DU DOCUMENT
+% =========================================================
+\title{\vspace{-1cm} \textbf{\Large Rapport d’État d’Avancement} \\ [0.3cm] \large Blocs d'Architecture pour l'Intégration du Cas d'Usage \texttt{Singularity} dans GoodKit}
+\author{\textbf{Bala Andegue} \\ Chercheur étudiant, BÉTALAB \\ Sous la supervision du \textbf{Prof. Alain Tchana}}
+\date{\small 2 juin 2026}
+
+% =========================================================
+% DOCUMENT
+% =========================================================
+\begin{document}
+
+\maketitle
+\thispagestyle{plain} % Pas d'en-tête sur la première page
+
+\begin{center}
+    \rule{\textwidth}{0.4pt}
+\end{center}
+\textbf{Résumé ---} Ce rapport technique documente les travaux d’ingénierie système menés au sein du laboratoire BÉTALAB visant à intégrer le cas d'usage \texttt{Singularity} dans la plateforme de sécurité et d'observation de machines virtuelles GoodKit. Nous détaillons ici la méthodologie d'analyse du transporteur \texttt{virtio\_observer}, la cartographie des fichiers modifiés et créés dans l'espace utilisateur (\textit{userland}) et l'espace noyau (\textit{kernel space}), ainsi que la validation statique par compilation des artefacts issus du noyau Linux 6.18 modifié.
+\begin{center}
+    \rule{\textwidth}{0.4pt}
+\end{center}
+
+\vspace{0.4cm}
+
+\section{Introduction}
+Le projet GoodKit a pour vocation de fournir un environnement d'observation sécurisé de machines virtuelles capable d'analyser le comportement de charges virulentes. L'objectif de ces travaux est d'enrichir cette plateforme avec un cas d'usage concret basé sur le Proof-of-Concept du rootkit furtif \textit{Singularity} \cite{singularity-poc}. 
+
+Ce document dresse un état des lieux rigoureux de la transition entre la phase d'analyse de l'existant et la mise en place de l'échafaudage logiciel nécessaire au déclenchement de ce scénario d'attaque contrôlé.
+
+\section{Objectifs de la Phase d'Intégration}
+Les jalons techniques ciblés pour cette phase se déclinent comme suit :
+\begin{itemize}[leftmargin=*,itemsep=0.2em]
+    \item \textbf{Ancrage noyau} : Implanter le squelette du cas d'usage \texttt{Singularity} au sein de l'arborescence des pilotes virtio du noyau Linux modifié.
+    \item \textbf{Abstraction UAPI} : Exposer le déclenchement du cas d'usage vers l'espace utilisateur via l'interface générique \texttt{ioctl\_injector}.
+    \item \textbf{Validation statique} : Assurer la compilation exempte d'erreurs du module noyau et de l'outil de contrôle applicatif.
+    \item \textbf{Préparation expérimentale} : Configurer l'environnement local pour l'exécution dynamique et la capture des traces comportementales.
+\end{itemize}
+
+\section{Ressources et Liens Référencés}
+L'ensemble des développements s'appuie sur les ressources partagées suivantes :
+\begin{itemize}[leftmargin=*,itemsep=0.2em]
+    \item \textbf{Dépôt de référence Singularity} : Preuve de concept du rootkit Linux \cite{singularity-poc} ;
+    \item \textbf{Distribution GoodKit} : Version socle du noyau et des modules fournie par le Professeur Alain Tchana \cite{goodkit-distribution} ;
+    \item \textbf{Workspace de développement} : Environnement configuré dans le répertoire local \texttt{/home/ndoumin/Téléchargements/vmobserver/vmobserver-membrane}.
+\end{itemize}
+
+\section{Méthodologie et Analyse Architecturale}
+La démarche d'intégration a exigé une compréhension fine des interfaces de communication asynchrones basées sur Virtio sous Linux.
+
+\subsection{Analyse du transporteur \texttt{virtio\_observer}}
+Le framework GoodKit s'appuie sur un mécanisme de transport nommé \texttt{virtio\_observer} qui fait le pont entre la machine virtuelle observée et l'hyperviseur. L'analyse du code source a permis d'isoler les points de couplage critiques :
+\begin{itemize}[leftmargin=*,itemsep=0.2em]
+    \item \textbf{Routage noyau} : Le fichier \texttt{virtio\_observer\_transporter.c} centralise le traitement des requêtes issues du mode utilisateur via un commutateur (\textit{dispatcher}) d'appels IOCTL.
+    \item \textbf{Contrats d'interface} : Le fichier d'en-tête UAPI \texttt{virtio\_observer\_transporter.h} fixe les structures de données échangées, garantissant l'alignement des types entre le noyau et l'application d'injection.
+    \item \textbf{Déclenchement Applicatif} : L'outil \texttt{ioctl\_injector} traduit les commandes de haut niveau de l'opérateur en requêtes système formatées.
+\end{itemize}
+
+\subsection{Workflow d'intégration}
+L'ajout du cas d'usage s'est structuré selon une approche descendante :
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+    \item Isolation de la logique de surveillance dans un sous-module noyau dédié (\texttt{use\_case\_singularity.c}).
+    \item Déclaration d'un nouvel opcode IOCTL unique associé aux arguments du rootkit.
+    \item Modification du gestionnaire de requêtes du pilote de transport pour intercepter ce nouvel opcode.
+    \item Extension de la machine à états de l'injecteur utilisateur afin de lui permettre d'ouvrir le descripteur de fichier du périphérique et d'émettre la commande.
+\end{enumerate}
+
+\section{Cartographie des Fichiers du Projet}
+
+L'implémentation a nécessité la création de nouveaux fichiers sources ainsi que la modification de fichiers d'infrastructure existants.
+
+\subsection{Fichiers créés}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lp{8cm}}
+\toprule
+\textbf{Chemin du fichier créé} & \textbf{Rôle au sein de l'architecture} \\
+\midrule
+\texttt{linux-6.18/drivers/virtio/virtio\_observer/use\_case\_singularity.c} & Contient la logique d'exécution noyau spécifique à Singularity. \\
+\texttt{linux-6.18/include/uapi/linux/virtio\_observer\_uc\_rootkit\_singularity.h} & Spécifie les structures de données et types partagés pour l'UAPI. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fichiers modifiés}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llp{5cm}}
+\toprule
+\textbf{Espace} & \textbf{Fichier impacté} & \textbf{Nature de la modification} \\
+\midrule
+\textbf{Noyau} & \texttt{linux-6.18/drivers/virtio/Makefile} & Intégration du nouvel objet au build. \\
+               & \texttt{virtio\_observer\_transporter.c} & Ajout du cas \texttt{case} dans le dispatcher. \\
+               & \texttt{virtio\_observer\_transporter.h} & Enregistrement de la macro IOCTL. \\
+\midrule
+\textbf{Utilisateur} & \texttt{ioctl\_injector/include/linux\_platform/obs\_ioctl.h} & Alignement des définitions IOCTL. \\
+                     & \texttt{ioctl\_injector/src/linux\_platform/run\_use\_cases.c} & Routage de l'appel applicatif. \\
+                     & \texttt{ioctl\_injector/main.c} & Exposition de l'argument en CLI. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Points d’Attention du Code Source}
+
+Le point d'ancrage fondamental repose sur la création de l'identifiant de commande IOCTL, configuré avec le type d'accès, le numéro de séquence et la structure de passage de paramètres :
+\begin{lstlisting}[caption={Définition de l’IOCTL Singularity}]
+#define OBSERVER_UC_IOCTL_ROOTKIT_SINGULARITY _IOW('s', 0x10, struct observer_use_case_args)
+\end{lstlisting}
+
+Dans l'espace utilisateur, le routage s'effectue via l'appel à la fonction d'injection dédiée :
+\begin{lstlisting}[caption={Appel de la fonction userland pour le use case Singularity}]
+run_use_case_monitoring_singularity();
+\end{lstlisting}
+
+Côté noyau, l'interception de cet appel déclenche l'exécution de la routine de supervision, dont le prototype a été validé :
+\begin{lstlisting}[caption={Squelette de la fonction noyau du cas d'usage}]
+int run_use_case_monitoring_singularity(void)
+{
+    /* Squelette fonctionnel Singularity */
+    return 0;
+}
+\end{lstlisting}
+
+\subsection{Précisions techniques demandées}
+Les remarques proposées ont été intégrées ci‑dessous pour expliciter les choix et la portée technique.
+
+\subsubsection*{A — Nature exacte du cas d'usage}
+La première fonctionnalité que nous visons à intégrer et observer est le masquage de processus côté noyau (``process hiding''). Concrètement, le comportement exploré consiste à altérer la restitution des listes de processus fournies via \texttt{/proc} et les parcours de \texttt{task_struct} afin d'étudier les effets sur l'observabilité depuis l'hyperviseur. Les sous‑systèmes ciblés sont : gestion des tâches (scheduler/task_struct), VFS/procfs, et les points d'interface qui produisent les vues utilisateur des processus.
+
+\subsubsection*{B — Justification du choix de l'opcode IOCTL}
+L'opcode est défini avec la direction \verb|_IOW| parce que l'invocateur (l'outil \texttt{ioctl_injector}) envoie des paramètres au noyau pour initier et configurer le use case (mode, cible PID, flags). Dans GoodKit, \texttt{struct observer_use_case_args} est une structure générique du transporteur qui contient au minimum : un identifiant de use case, des flags de comportement et un champ payload optionnel. Pour \texttt{Singularity} nous prévoyons l'usage possible d'un champ \texttt{target_pid} et d'un champ \texttt{mode} (analyse vs activation), conservant ainsi la compatibilité inter‑use case.
+
+\subsubsection*{C — Impact sur le transporteur Virtio}
+Le déclenchement du use case au sein de la VM génère des artefacts (logs, snapshots de structures, événements) qui sont ensuite restitués vers l'observateur via le canal \texttt{virtio_observer}. Deux modèles d'échange sont envisagés : push (le noyau pousse immédiatement des messages Virtio) et pull (l'observateur interroge périodiquement l'agent noyau). L'intégration doit garantir la sérialisation compatible avec les queues Virtio existantes et limiter l'empreinte temporelle afin de ne pas biaiser les mesures.
+
+\noindent En synthèse, ces précisions sont pertinentes et réalisables dans la version actuelle du dépôt ; elles ont été ajoutées au rapport pour rendre explicites les raisons techniques et le périmètre des évolutions futures.
+
+\section{Résultats de Compilation et Artefacts}
+
+La validation de la chaîne de compilation croisée a été exécutée sans avertissement (\textit{warning}) sur le workspace du BÉTALAB. Les artefacts clés générés sont :
+\begin{itemize}[leftmargin=*,itemsep=0.2em]
+    \item \textbf{Objet noyau} : \texttt{linux-6.18/drivers/virtio/virtio\_observer/use\_case\_singularity.o}
+    \item \textbf{Binaire utilisateur} : \texttt{ioctl\_injector/bin/app}
+    \item \textbf{Image noyau globale} : \texttt{linux-6.18/vmlinux}
+\end{itemize}
+Cette étape valide la conformité syntaxique et l'interopérabilité des types définis dans les interfaces.
+
+\section{Plan d’Action et Prochaines Étapes}
+Le planning pour le passage à la validation dynamique est structuré selon les axes suivants :
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+    \item \textbf{Codage de la logique interne} : Implémenter les mécanismes d'interception spécifiques inspirés du PoC dans \texttt{use\_case\_singularity.c}.
+    \item \textbf{Déploiement dynamique} : Charger l'image noyau \texttt{vmlinux} modifiée dans l'environnement de test QEMU/KVM géré par GoodKit.
+    \item \textbf{Vérification des canaux} : Monitorer les messages du noyau via \texttt{dmesg} lors du déclenchement par le binaire \texttt{app}.
+    \item \textbf{Rapport final} : Collecter et synthétiser les métriques d'analyse de comportement du rootkit.
+\end{enumerate}
+
+\section{Conclusion}
+Les fondations architecturales pour l'intégration du cas d'usage \texttt{Singularity} dans GoodKit sont désormais finalisées et validées par la chaîne de build. Le travail au sein du BÉTALAB se focalise dès lors sur le développement des routines de détection active et la conduite des campagnes de tests sous la direction du Professeur Alain Tchana.
+
+\section*{Annexes}
+\begin{itemize}[leftmargin=*,itemsep=0.2em]
+    \item Spécifications techniques du Rootkit : \cite{singularity-poc}
+    \item Socle de distribution GoodKit : \cite{goodkit-distribution}
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{singularity-poc}
+MatheuZSecurity, \textit{Singularity — PoC of stealthy Linux kernel rootkit}, GitHub, 2026. \\
+\url{https://github.com/MatheuZSecurity/Singularity}
+
+\bibitem{goodkit-distribution}
+Professeur Alain Tchana, \textit{GoodKit : Distribution sécurisée et transporteurs virtio associés}, BÉTALAB, 2026. \\
+\url{https://filesender.renater.fr/?s=download&token=82f8a42d-f83f-4453-87ad-dc988da1efa5}
+\end{thebibliography}
+
+\end{document}
