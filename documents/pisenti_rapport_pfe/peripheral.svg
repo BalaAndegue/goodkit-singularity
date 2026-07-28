@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="19.694885mm"
+   height="13.637192mm"
+   viewBox="0 0 19.694885 13.637192"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer1"
+     transform="translate(-61.514459,-99.329807)">
+    <path
+       id="rect1"
+       style="fill:none;stroke:#000000;stroke-linecap:round"
+       d="m 62.014457,99.829807 2.864763,-2e-6 c 0.705073,0 1.272695,0.567625 1.272695,1.272695 v 10.28914" />
+    <path
+       id="rect2"
+       style="fill:none;stroke:#000000;stroke-width:1"
+       d="m 66.268306,110.0814 7.979346,0.0292 0.0088,1.65674 c 0.0021,0.38741 0.312278,0.69918 0.699699,0.69918 0.387422,0 0.699182,-0.31176 0.699182,-0.69918 l -0.0062,-1.67694 1.243906,-0.006 0.0093,1.68342 c 0.0021,0.38741 0.312278,0.69918 0.699699,0.69918 0.387422,0 0.699182,-0.31176 0.699182,-0.69918 l 0.01794,-1.68342 1.117393,-0.003 c 0.70507,-0.002 1.27279,-0.56772 1.27279,-1.27279 v -5.92832 c 0,-0.70507 -0.567717,-1.27279 -1.27279,-1.27279 H 66.268306" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round"
+       id="rect4"
+       width="4.2092671"
+       height="4.2092662"
+       x="73.77906"
+       y="103.59469"
+       ry="1.2726955" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round"
+       id="rect5"
+       width="1.8707845"
+       height="1.8707845"
+       x="68.634407"
+       y="103.77007"
+       ry="0.93539226" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round"
+       d="m 73.66182,104.71983 -2.856506,0.0264"
+       id="path5" />
+  </g>
+</svg>

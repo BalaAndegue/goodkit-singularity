@@ -1,0 +1,15 @@
+faire une correlation entre nue solution comme shieldFS et l'activité réseau dans une solution. 
+
+hookxdp pour express data pass. 
+
+coupler l'analyse du traffic réseau 'plus besoin de remonter en userspac ppour analyser'
+
+ebpf permet de bufferizer pour pouvoir analyser plusieurs packets directement. 
+
+intéréssant pour les conclusions possibles sur une nextstep : 
+
+1) créer une boit noire pour les achines virtuelles. 
+
+motivation de placement de l'observer dans la VMM
+1) ne viole pas la loi de protection des données
+2) montrer que même si le guest crash, la VMM ne crash pas. faire un exercice avec un thread pour voir qu'on y accède toujours malgré tout. 

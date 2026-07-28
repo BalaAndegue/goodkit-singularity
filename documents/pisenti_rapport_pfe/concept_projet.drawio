@@ -1,0 +1,128 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64; rv:141.0) Gecko/20100101 Firefox/141.0" version="28.1.0">
+  <diagram name="Page-1" id="nmsZriRp6bfBg2phca1V">
+    <mxGraphModel dx="992" dy="644" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-1" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="130" width="210" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-2" value="Processus 1 : VMM" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="175" y="290" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-3" value="" style="whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="150" y="150" width="120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-4" value="VM &lt;b&gt;cible&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="180" y="195" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-5" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="130" width="120" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-6" value="Processus 2 : Détecteur" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="460" y="290" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-7" value="" style="endArrow=classic;startArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" target="au3lCRj87szDDLY4Xe_Y-5">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="340" y="209.67" as="sourcePoint" />
+            <mxPoint x="450" y="209.67" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-8" value="socket UNIX" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="370" y="170" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-9" value="&lt;div&gt;Envoie requêtes au VMM&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="475" y="165" width="90" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-12" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="440" width="450" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-13" value="1 seul processus : VMM" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="600" width="170" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-14" value="" style="whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="150" y="460" width="120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-15" value="" style="whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="440" y="460" width="120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-17" value="" style="shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;html=1;fixedSize=1;rotation=90;size=17.5;" vertex="1" parent="1">
+          <mxGeometry x="320.63" y="409.38" width="68.75" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-18" value="Mappage mémoire" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="292.51" y="479.38" width="125" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-19" value="VM &lt;b&gt;cible&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="175" y="505" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-20" value="VM &lt;b&gt;observatrice&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="455" y="460" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-21" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="465" y="490" width="70" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-22" value="&lt;div&gt;Processus : Détecteur&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="465.5" y="512.5" width="69.5" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-24" value="" style="endArrow=classic;startArrow=classic;html=1;rounded=0;entryX=0.017;entryY=0.814;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="325.96" y="559.6500000000001" as="sourcePoint" />
+            <mxPoint x="439.99999999999994" y="559.33" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-25" value="Périphérique virtuel &quot;&lt;b&gt;Transporteur&lt;/b&gt;&quot;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="317.5" y="560" width="122.5" height="34.5" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-27" value="" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;editableCssRules=.*;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJzdmcxIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAuMDY3OTA5MjQwNzIyNjU2MjUgMC40NDUxMTQxMzU3NDIxODc1IDE5Ljg0MzQzNzE5NDgyNDIyIDIwLjM4MDU5MjM0NjE5MTQwNiIgaGVpZ2h0PSIyMC4zODA1OTIzNDYxOTE0MDYiIHdpZHRoPSIxOS44NDM0MzcxOTQ4MjQyMiI+JiN4YTsgIDxkZWZzIGlkPSJkZWZzMSIvPiYjeGE7ICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjYuMTk4NDU5LC04NS45NjMyNzcpIiBpZD0ibGF5ZXIxIj4mI3hhOyAgICA8cGF0aCBkPSJtIDY3LjQ2MzczMyw4Ni40MDgzOTcgMTguNjQ2MDc1LDkuNTM5ODQ4IC0xOC42NDYwNzUsMTAuODQwNzQ1IG0gNi4wNDYzMzQsLTMuNTI1NjMgYyAtMy43NTAyMTMsMCAtNi44MTE2MDYsLTMuMjQzOTMgLTYuODExNjA4LC02LjkwNDg1NSAwLC0zLjY2MDkyNCAzLjE1MzQ1LC02LjgxMjgwMiA2LjkwMzY2NCwtNi44MTI4MDIiIHN0eWxlPSJmaWxsOm5vbmU7c3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWRhc2hhcnJheTpub25lIiBpZD0icmVjdDEiLz4mI3hhOyAgICA8ZWxsaXBzZSByeT0iMi4xMjY1OCIgcng9IjIuMTYxNDQyMyIgY3k9Ijk2LjY0MzYxNiIgY3g9IjY4LjQyNzgxMSIgaWQ9InBhdGgxIiBzdHlsZT0iZmlsbDojMDAwMDAwO2ZpbGwtb3BhY2l0eToxO3N0cm9rZTpub25lO3N0cm9rZS13aWR0aDowLjI2NDU4MztzdHJva2Utb3BhY2l0eToxIi8+JiN4YTsgIDwvZz4mI3hhOzwvc3ZnPg==;" vertex="1" parent="1">
+          <mxGeometry x="280" y="187.5" width="45" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-28" value="sonde" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="272.5" y="220" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-29" value="" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;editableCssRules=.*;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJzdmcxIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAuMDY3OTA5MjQwNzIyNjU2MjUgMC40NDUxMTQxMzU3NDIxODc1IDE5Ljg0MzQzNzE5NDgyNDIyIDIwLjM4MDU5MjM0NjE5MTQwNiIgaGVpZ2h0PSIyMC4zODA1OTIzNDYxOTE0MDYiIHdpZHRoPSIxOS44NDM0MzcxOTQ4MjQyMiI+JiN4YTsgIDxkZWZzIGlkPSJkZWZzMSIvPiYjeGE7ICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjYuMTk4NDU5LC04NS45NjMyNzcpIiBpZD0ibGF5ZXIxIj4mI3hhOyAgICA8cGF0aCBkPSJtIDY3LjQ2MzczMyw4Ni40MDgzOTcgMTguNjQ2MDc1LDkuNTM5ODQ4IC0xOC42NDYwNzUsMTAuODQwNzQ1IG0gNi4wNDYzMzQsLTMuNTI1NjMgYyAtMy43NTAyMTMsMCAtNi44MTE2MDYsLTMuMjQzOTMgLTYuODExNjA4LC02LjkwNDg1NSAwLC0zLjY2MDkyNCAzLjE1MzQ1LC02LjgxMjgwMiA2LjkwMzY2NCwtNi44MTI4MDIiIHN0eWxlPSJmaWxsOm5vbmU7c3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWRhc2hhcnJheTpub25lIiBpZD0icmVjdDEiLz4mI3hhOyAgICA8ZWxsaXBzZSByeT0iMi4xMjY1OCIgcng9IjIuMTYxNDQyMyIgY3k9Ijk2LjY0MzYxNiIgY3g9IjY4LjQyNzgxMSIgaWQ9InBhdGgxIiBzdHlsZT0iZmlsbDojMDAwMDAwO2ZpbGwtb3BhY2l0eToxO3N0cm9rZTpub25lO3N0cm9rZS13aWR0aDowLjI2NDU4MztzdHJva2Utb3BhY2l0eToxIi8+JiN4YTsgIDwvZz4mI3hhOzwvc3ZnPg==;" vertex="1" parent="1">
+          <mxGeometry x="277.5" y="537.5" width="45" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-30" value="sonde" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="570" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-32" value="Lecture/Écriture mémoire + mise en pause VM" style="whiteSpace=wrap;html=1;rounded=1;arcSize=50;align=center;verticalAlign=middle;strokeWidth=1;autosize=1;spacing=4;treeFolding=1;treeMoving=1;newEdgeStyle={&quot;edgeStyle&quot;:&quot;entityRelationEdgeStyle&quot;,&quot;startArrow&quot;:&quot;none&quot;,&quot;endArrow&quot;:&quot;none&quot;,&quot;segment&quot;:10,&quot;curved&quot;:1,&quot;sourcePerimeterSpacing&quot;:0,&quot;targetPerimeterSpacing&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="352.5" y="232.5" width="95" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-33" value="" style="edgeStyle=entityRelationEdgeStyle;startArrow=none;endArrow=none;segment=10;curved=1;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;rounded=0;" edge="1" target="au3lCRj87szDDLY4Xe_Y-32" parent="1" source="au3lCRj87szDDLY4Xe_Y-27">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="190" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="310" y="190" />
+              <mxPoint x="300" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-37" value="Configure le mappage + interception des I/O" style="whiteSpace=wrap;html=1;rounded=1;arcSize=50;align=center;verticalAlign=middle;strokeWidth=1;autosize=1;spacing=4;treeFolding=1;treeMoving=1;newEdgeStyle={&quot;edgeStyle&quot;:&quot;entityRelationEdgeStyle&quot;,&quot;startArrow&quot;:&quot;none&quot;,&quot;endArrow&quot;:&quot;none&quot;,&quot;segment&quot;:10,&quot;curved&quot;:1,&quot;sourcePerimeterSpacing&quot;:0,&quot;targetPerimeterSpacing&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="130" y="630" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-38" value="" style="edgeStyle=entityRelationEdgeStyle;startArrow=none;endArrow=none;segment=10;curved=1;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;rounded=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.906;entryY=0.051;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" target="au3lCRj87szDDLY4Xe_Y-37" parent="1" source="au3lCRj87szDDLY4Xe_Y-30">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="420" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-39" value="&lt;div&gt;Lecutre/Écriture de la zone mémoire mappée&lt;/div&gt;&lt;div&gt;+&lt;/div&gt;&lt;div&gt;Communique avec&amp;nbsp;&lt;/div&gt;le périphérique &quot;&lt;b&gt;Transporteur&lt;/b&gt;&quot;" style="whiteSpace=wrap;html=1;rounded=1;arcSize=50;align=center;verticalAlign=middle;strokeWidth=1;autosize=1;spacing=4;treeFolding=1;treeMoving=1;newEdgeStyle={&quot;edgeStyle&quot;:&quot;entityRelationEdgeStyle&quot;,&quot;startArrow&quot;:&quot;none&quot;,&quot;endArrow&quot;:&quot;none&quot;,&quot;segment&quot;:10,&quot;curved&quot;:1,&quot;sourcePerimeterSpacing&quot;:0,&quot;targetPerimeterSpacing&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="335" y="640" width="245" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-40" value="" style="edgeStyle=entityRelationEdgeStyle;startArrow=none;endArrow=none;segment=10;curved=1;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;rounded=0;entryX=0.796;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" target="au3lCRj87szDDLY4Xe_Y-39" parent="1" source="au3lCRj87szDDLY4Xe_Y-21">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="660" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="690" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-42" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;État de l&#39;art : LibVMI&lt;/h1&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;align=center;" vertex="1" parent="1">
+          <mxGeometry x="248.75" y="70" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="au3lCRj87szDDLY4Xe_Y-43" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;Notre projet&lt;/h1&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;align=center;" vertex="1" parent="1">
+          <mxGeometry x="225" y="390" width="260" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,46 @@
+---
+description: Rapports Markdown detailles et commits Git a chaque realisation
+alwaysApply: true
+---
+
+# Rapports et Git a chaque realisation
+
+## Rapport Markdown
+
+Apres chaque realisation significative (feature, integration, correction majeure, campagne de tests), creer un rapport dans :
+
+`documents/rapports/YYYY-MM-DD_sujet_court.md`
+
+Exigences de redaction :
+
+- Francais, phrases completes et naturelles
+- Pas d'emojis, pas de tirets typographiques exotiques, pas de formulation "IA"
+- Structure claire : contexte, travaux, fichiers, limites, suites
+- Tableaux quand une comparaison ou une cartographie aide
+- Schema ASCII ou Mermaid seulement si cela clarifie une architecture ou un flux
+- Date, statut et prochaines etapes explicites
+
+Ne pas remplacer un rapport existant : en creer un nouveau par etape.
+
+## Git
+
+Le depot doit refleter l'avancement par des commits petits et parlants.
+
+Regles :
+
+- Un commit = une intention claire (payload, detection, config, doc, fix build, etc.)
+- Message au present de l'indicatif, focus sur le pourquoi
+- Prefixe utile : `feat:`, `fix:`, `docs:`, `build:`, `chore:`
+- Apres une realisation documentee, committer le code **et** le rapport associe (meme commit si le rapport decrit uniquement ce lot, sinon commit `docs:` separe)
+- Ne jamais committer secrets, `.ko`, `vmlinux`, rootfs, cles SSH
+- Ne pas modifier `git config`
+- Pousser vers le remote quand l'utilisateur le demande, ou apres un lot valide si le remote est deja configure
+
+Exemple de messages :
+
+```text
+feat: vendor Singularity LKM under usecase/singularity
+feat: detect Singularity via target task-list VMI
+docs: add Singularity integration progress report
+build: restore Module.symvers before rootkit builds
+```

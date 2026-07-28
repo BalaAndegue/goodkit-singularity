@@ -1,0 +1,151 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64; rv:141.0) Gecko/20100101 Firefox/141.0" version="28.1.0">
+  <diagram id="C5RBs43oDa-KdzZeNtuy" name="Page-1">
+    <mxGraphModel dx="1924" dy="1881" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-1" parent="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-5" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;VirtioNotifierCallback&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ run(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="-405" y="190" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-7" value="messagesCallbacks" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;rotation=-90;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="-420" y="108" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-8" value="&lt;b&gt;VirtioBlockLogger&lt;/b&gt;" style="html=1;whiteSpace=wrap;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="-390" y="330" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-9" value="" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="urqiG5Jo_wBHvr62l_Xl-8" target="urqiG5Jo_wBHvr62l_Xl-5">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="330" y="370" as="sourcePoint" />
+            <mxPoint x="245" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-11" value="&lt;b&gt;KVMMainEventLoop&lt;/b&gt;" style="html=1;whiteSpace=wrap;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="-150" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-15" value="0..n" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="urqiG5Jo_wBHvr62l_Xl-43" target="urqiG5Jo_wBHvr62l_Xl-5">
+          <mxGeometry x="-1" y="3" relative="1" as="geometry">
+            <mxPoint x="341" y="266" as="sourcePoint" />
+            <mxPoint x="490" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-16" value="0..n" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=1;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="urqiG5Jo_wBHvr62l_Xl-11" target="urqiG5Jo_wBHvr62l_Xl-43">
+          <mxGeometry x="-0.5385" y="-5" relative="1" as="geometry">
+            <mxPoint x="330" y="370" as="sourcePoint" />
+            <mxPoint x="150" y="266" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-17" value="virtualDisks" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="-260" y="30" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-18" value="&lt;b&gt;VirtioTransporterDevice&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="167" y="-14" width="290" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-19" value="+ process_queue(queueId : int): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="urqiG5Jo_wBHvr62l_Xl-18">
+          <mxGeometry y="26" width="290" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-44" value="+ virtio_notifier_register(callback : VirtioNotifierCallback): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="urqiG5Jo_wBHvr62l_Xl-18">
+          <mxGeometry y="52" width="290" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-26" value="- dispatchRequestToProbeById(request : Request): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="urqiG5Jo_wBHvr62l_Xl-18">
+          <mxGeometry y="90" width="290" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-21" value="" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="urqiG5Jo_wBHvr62l_Xl-43" target="urqiG5Jo_wBHvr62l_Xl-46">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="245" y="240" as="sourcePoint" />
+            <mxPoint x="195" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-22" value="" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;exitX=-0.013;exitY=0.073;exitDx=0;exitDy=0;entryX=0.471;entryY=1.075;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="urqiG5Jo_wBHvr62l_Xl-18" target="urqiG5Jo_wBHvr62l_Xl-48">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="70" y="369" as="sourcePoint" />
+            <mxPoint x="195" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-23" value="1" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=1;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="urqiG5Jo_wBHvr62l_Xl-11" target="urqiG5Jo_wBHvr62l_Xl-19">
+          <mxGeometry x="-0.9119" y="15" relative="1" as="geometry">
+            <mxPoint x="-80" y="240" as="sourcePoint" />
+            <mxPoint x="100" y="192" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-24" value="virtualTransporterDevice" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry y="30" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-30" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Probe&lt;/b&gt;&lt;/p&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=48;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="203" y="185" width="210" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-31" value="+ getId(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="urqiG5Jo_wBHvr62l_Xl-30">
+          <mxGeometry y="48" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-32" value="+ handleRequest(request : Request): requestResponse" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="urqiG5Jo_wBHvr62l_Xl-30">
+          <mxGeometry y="74" width="210" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-33" value="0..n" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.481;exitY=1.027;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="urqiG5Jo_wBHvr62l_Xl-26" target="urqiG5Jo_wBHvr62l_Xl-30">
+          <mxGeometry x="-0.301" y="3" relative="1" as="geometry">
+            <mxPoint x="320" y="120" as="sourcePoint" />
+            <mxPoint x="569" y="180" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="307" y="150" />
+              <mxPoint x="308" y="150" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-34" value="blk_probe" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="203" y="360" width="210" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-35" value="- virtioBlockMessagesCollection: Queue&amp;lt;virtioBlockMessage&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="urqiG5Jo_wBHvr62l_Xl-34">
+          <mxGeometry y="26" width="210" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-36" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="urqiG5Jo_wBHvr62l_Xl-34">
+          <mxGeometry y="70" width="210" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-37" value="+ handleRequest(request : Request): requestResponse" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="urqiG5Jo_wBHvr62l_Xl-34">
+          <mxGeometry y="78" width="210" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-38" value="+ saveVirtioBlockMessage(message : VirtioBlockMessage): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="urqiG5Jo_wBHvr62l_Xl-34">
+          <mxGeometry y="120" width="210" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-39" value="" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="urqiG5Jo_wBHvr62l_Xl-34" target="urqiG5Jo_wBHvr62l_Xl-32">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="580" y="20" as="sourcePoint" />
+            <mxPoint x="660" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-40" value="1" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="urqiG5Jo_wBHvr62l_Xl-8" target="urqiG5Jo_wBHvr62l_Xl-38">
+          <mxGeometry x="-1" y="3" relative="1" as="geometry">
+            <mxPoint x="440" y="370" as="sourcePoint" />
+            <mxPoint x="720" y="280" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="50" y="355" />
+              <mxPoint x="50" y="500" />
+              <mxPoint x="203" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-41" value="probeToSaveIn" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;rotation=0;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="-160" y="329" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-43" value="&lt;b&gt;VirtioBlockDevice&lt;/b&gt;" style="html=1;whiteSpace=wrap;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="-390" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-45" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;VirtioDevice&lt;/b&gt;&lt;/p&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=48;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="-265" y="-230" width="210" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-46" value="+&amp;nbsp;process_queue(queueId : int): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="urqiG5Jo_wBHvr62l_Xl-45">
+          <mxGeometry y="48" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-48" value="+ virtio_notifier_register(callback : VirtioNotifierCallback): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="urqiG5Jo_wBHvr62l_Xl-45">
+          <mxGeometry y="74" width="210" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-52" value="Boucle principale de Firecracker. Appelle les méthodes des backend VirtIO quand un événement a lieu." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#666666;fontStyle=2" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="-177.5" y="50" width="185" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="urqiG5Jo_wBHvr62l_Xl-53" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;Architecture interception VirtIO dans Firecracker&lt;/h1&gt;&lt;p&gt;Présentation simplifiée des composants VirtIO de Firecracker en utilisant un formalisme &quot;objet&quot;. Rust n&#39;étant pas un langage orienté objet, les classes et interfaces doivent être comprises comme des &quot;Structs&quot; et des &quot;Traits&quot;.&lt;/p&gt;&lt;p&gt;Pour le périphérique virtuel &quot;Transporteur&quot;, seul le mécanisme des &quot;requêtes&quot; est présenté.&lt;/p&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" vertex="1" parent="WIyWlLk6GJQsqaUBKTNV-1">
+          <mxGeometry x="7.5" y="-230" width="412.5" height="190" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

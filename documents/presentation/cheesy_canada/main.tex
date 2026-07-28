@@ -1,0 +1,282 @@
+\documentclass{beamer}
+
+\usetheme[block = fill]{metropolis} % Use metropolis theme
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{svg}
+\usepackage[export]{adjustbox}
+
+\definecolor{greyfront}{rgb}{0.15,0.15,0.15}  
+\definecolor{greyblock}{rgb}{0.20,0.20,0.20}  
+\definecolor{greytransparent}{rgb}{0.30,0.30,0.30}  
+% \setbeamercolor{progress bar}{fg = dark, bg = dark}
+\setbeamercolor{palette primary}{fg=yellow, bg=black}
+\setbeamercolor{background canvas}{bg=greyfront}
+\setbeamercolor{normal text}{fg=white,bg=black}
+
+\setbeamercolor{block title}{bg=black}
+\setbeamercolor{block body}{bg=greyblock}
+\setbeamerfont{section in toc}{size=\Large}
+
+\title{Cheesy: Inspection}
+\subtitle{Remote eBPF Telemetry Across VMs}
+
+\author{Louis DUVAL}
+\institute{Equipe KraKOS}
+\institute[VFU] % (optional)
+{
+  \inst{}%
+  Equipe KrakOS
+  \and
+  \inst{}%
+  WMPSEC - Grenoble
+}
+\titlegraphic{\hfill\includegraphics[height=1.5cm]{logo-lig-web_1.png}}
+
+\date{25 juin, 2025}
+\titlegraphic { 
+\hfill\includegraphics[height=1.5cm]{logo-lig-web_1.png}
+\begin{tikzpicture}[overlay,remember picture]
+\node[left=0.2cm] at (current page.340){
+    \includegraphics[width=6cm]{KraKOSupscaleAlpha.png}
+};
+\end{tikzpicture}}
+\begin{document}
+
+\maketitle
+
+%\begin{frame}{Table of contents}
+%  \setbeamertemplate{section in toc}[sections numbered]
+%  \tableofcontents[hideallsubsections]
+%\end{frame}
+%
+
+\section{Motivations}
+
+
+
+\begin{frame}{monitoring: vm}
+    \LARGE
+    virtual machine statistic:
+    \begin{itemize}
+        \large
+        \item io/pressure
+        \item cpu
+        \item memory
+        \item network
+    \end{itemize}
+
+    % \small
+    % show proxmox graph
+    \begin{center}
+        \Large
+        \underline{coarse grained granularity}
+    \end{center}
+\end{frame}
+
+
+\begin{frame}{monitoring: bar metal}
+    \begin{columns}
+        
+        \begin{column}{0.4\textwidth}
+            
+            
+            \Large
+            bar metal tools:
+            \begin{itemize}
+                \large
+                \item bpftrace
+                \item perf
+                \item ftrace
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.7\textwidth}
+            \includegraphics[width=\linewidth]{picture/cpu-mysql-updated.pdf}
+        \end{column}
+    
+    
+    \end{columns}
+    \begin{center}
+        \Large
+        \underline{fine granularity}
+    \end{center}
+\end{frame}
+
+
+
+\begin{frame}{monitoring: Intrusive}
+    \LARGE
+    Intrusive VM inspection:
+
+    \normalsize
+    Inject a guest \textbf{agent} that collect metric
+
+    \Large
+    Trade-off:
+    \normalsize
+    \begin{itemize}
+        \item Security $\rightarrow$ guest need to trust playload
+        \item Perf $\rightarrow$ the guest execute the playload
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}{monitoring: External}
+    \LARGE
+    External VM inspection:
+
+    \normalsize
+    looking at the \textbf{raw guest memory}
+
+
+    \Large
+    Existing solution:
+    \normalsize
+    \begin{itemize}
+        \item Libvmi: $\rightarrow$ freeze VM to keep state coherant
+        \item vmmobs: $\rightarrow$ comprensive kernel struct locking aproach
+    \end{itemize}
+
+\end{frame}
+
+
+\section{Cheesy: Inspection}
+
+\begin{frame}{cheesy}
+    \begin{columns}
+    \begin{column}{0.7\textwidth}
+        
+    \LARGE
+    eBPF:
+    \begin{itemize}
+        \large
+        \item well know for monitoring/osbservability
+        \item "safe" way to interact with kernel
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+        \includegraphics[width=\linewidth]{picture/eBPF.png}
+    \end{column}
+    \end{columns}
+
+    % \small
+    % nice picture of graphana/prometeus data analyse
+\end{frame}
+
+
+\begin{frame}{Cheesy: design (async)}
+    \includegraphics[width=0.95\textwidth,height=0.95\textheight,keepaspectratio]{picture/design.png}
+\end{frame}
+
+
+\begin{frame}{Cheesy: implem}
+    \begin{center}
+        \includegraphics[width=0.95\textwidth,height=0.95\textheight,keepaspectratio]{picture/implem.png}
+    \end{center}
+\end{frame}
+
+\section{Cheesy: Challenges}
+
+
+\begin{frame}{Cheesy: Challenges}
+    \LARGE
+    VM to VM Semantic gap 
+
+    \normalsize
+    % Alter the kernel behavior with a memory-only view
+
+    % rewrite kernel function that use guest memory pointer 
+
+    \begin{center}
+        \includegraphics[width=0.95\textwidth,height=0.95\textheight,keepaspectratio]{picture/mem.png}
+    \end{center}
+
+\end{frame}
+
+
+\begin{frame}{Cheesy: Challenges}
+    \Large
+    fullfilling gap of eBPF need:
+    \begin{enumerate}
+        \large
+        \item remote kernel probing
+        \item remote kernel memory allocation
+        \item set notification bridge
+        \item passthrough playload
+        \item bpf helper bridge
+    \end{enumerate}
+\end{frame}
+
+\section{Cheesy: technical contrib}
+
+
+\begin{frame}{Cheesy: kernel live probing}
+    \LARGE
+    multiple probing methodologys:
+    \normalsize
+
+    remote kernel live text patching
+    \begin{enumerate}
+        \large
+        \item fentry $\rightarrow$ trampoline $<=$ this
+        \item krpobe $\rightarrow$ interruption
+        \item uprobe $\rightarrow$ user space
+        \item tracepoint $\rightarrow$ tracing
+    \end{enumerate}
+\end{frame}
+
+
+\begin{frame}{Cheesy: memory allocation}
+    \begin{center}
+        \includegraphics[width=0.95\textwidth,height=0.95\textheight,keepaspectratio]{picture/mem_allocator.png}
+    \end{center}
+\end{frame}
+
+
+\begin{frame}{Cheesy: trampoline}
+    -pg -mfentry generate a near call that fit in 5 byte, 1 for instruction and 4 for address
+
+\ttfamily
+\small
+\vspace{0.5em}
+\ 0xffffffff80000000 (kernel text mapping)\\
+-0xffffc88000000000 (direct mapping)\\
+-------------------------------------\\
+=    0x377F80000000 (distance 6 byte)
+\vspace{1em}
+\normalfont
+
+
+    can't fit 64bit(8byte) in 32bit (4byte)
+
+    % \small
+    % ftrace generate 16byte around each funchtion by `-fpatchable-function-entry`
+
+    \begin{center}
+        \large
+        \underline{need vmalloc\_range}
+    \end{center}
+
+\end{frame}
+
+\begin{frame}{Cheesy: vmalloc\_range}
+    \LARGE
+    allocate vma in kernel text mapping
+
+    \large
+    \begin{itemize}
+        \item find vma $\rightarrow$ remote rbtree manipulation 
+        \item memory mapping  $\rightarrow$ alter page table
+    \end{itemize}
+\end{frame}
+
+
+{\setbeamercolor{palette primary}{fg=black, bg=yellow}
+\begin{frame}[standout]
+  Questions?
+\end{frame}
+}
+
+\end{document}
