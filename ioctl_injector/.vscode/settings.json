@@ -1,0 +1,19 @@
+{
+    "files.associations": {
+        "obs_ioctl.h": "c",
+        "ioctl.h": "c",
+        "linux_wrapper_transporter.h": "c",
+        "stdio.h": "c",
+        "pthread.h": "c",
+        "poll.h": "c",
+        "mman.h": "c",
+        "string.h": "c",
+        "fcntl.h": "c",
+        "unistd.h": "c",
+        "core.h": "c",
+        "stdbool.h": "c",
+        "types.h": "c",
+        "target_mem.h": "c",
+        "run_use_case.h": "c"
+    }
+}
