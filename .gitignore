@@ -15,6 +15,28 @@ images_builder/rootfs
 *.ko
 result
 .vscode-ctags
+
+# IDE / agent locaux (ne pas pousser)
+.cursor/
+.vscode/
+*.code-workspace
+
+# Artefacts de build égarés à la racine
+/.Module.symvers.cmd
+/.modules.order.cmd
+/Module.symvers
+/modules.order
+/observer.pdf
+
+# Arbres annexes non versionnés avec ce dépôt
+/libVMI/
+/OSDI26/
+
+# Journaux de campagnes intermédiaires (garder *kill59e* / *fix1* validés)
+documents/rapports/campagne_2026-07-28_kill59/
+documents/rapports/campagne_2026-07-28_kill59b/
+documents/rapports/campagne_2026-07-28_kill59c/
+documents/rapports/campagne_2026-07-28_kill59d/
 #adore-ng ignore
 usecase/adore-ng/*.cmd
 usecase/adore-ng/*.mod
