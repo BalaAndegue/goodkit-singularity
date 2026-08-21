@@ -1,0 +1,24 @@
+[git-cliff]
+title = "Changelog"
+tag = "v"
+
+[[group]]
+title = "🚀 Features"
+labels = ["feat", "enhancement"]
+
+[[group]]
+title = "🐛 Fixes"
+labels = ["fix", "bug"]
+
+[[group]]
+title = "🧰 Maintenance"
+labels = ["chore", "ci", "perf"]
+
+[[group]]
+title = "📦 Dependencies"
+labels = ["deps"]
+
+[options]
+unreleased = true
+compare-url = "https://github.com/${repo}/compare/%s...%s"
+format = "markdown"
