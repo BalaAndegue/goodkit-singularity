@@ -3,9 +3,6 @@ name: Release Drafter
 on:
   pull_request:
     types: [closed]
-  push:
-    branches:
-      - main
 
 permissions:
   contents: write
@@ -13,6 +10,7 @@ permissions:
 jobs:
   update_release_draft:
     runs-on: ubuntu-latest
+    if: github.event.pull_request.merged == true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
