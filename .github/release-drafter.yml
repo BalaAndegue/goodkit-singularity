@@ -1,0 +1,27 @@
+name-template: 'v$NEXT_PATCH_VERSION' # next version suggested
+tag-template: 'v$NEXT_PATCH_VERSION'
+categories:
+  - title: "🚀 Features"
+    labels:
+      - enhancement
+      - feat
+  - title: "🐛 Fixes"
+    labels:
+      - bug
+      - fix
+  - title: "🧰 Maintenance"
+    labels:
+      - chore
+      - ci
+      - perf
+  - title: "📦 Dependencies"
+    labels:
+      - deps
+change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
+template: |
+  ## What's Changed
+
+  $CHANGES
+
+  --
+  _This release was automatically drafted by Release Drafter._
