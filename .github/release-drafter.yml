@@ -1,14 +1,26 @@
-name-template: 'v$NEXT_PATCH_VERSION' # next version suggested
+name-template: 'v$NEXT_PATCH_VERSION'
 tag-template: 'v$NEXT_PATCH_VERSION'
 categories:
+  - title: "🎯 eBPF Evasion"
+    labels:
+      - evasion
   - title: "🚀 Features"
     labels:
       - enhancement
       - feat
+  - title: "🧪 Research & Analysis"
+    labels:
+      - research
   - title: "🐛 Fixes"
     labels:
       - bug
       - fix
+  - title: "✅ Testing & Validation"
+    labels:
+      - test
+  - title: "📚 Documentation"
+    labels:
+      - docs
   - title: "🧰 Maintenance"
     labels:
       - chore
@@ -19,9 +31,28 @@ categories:
       - deps
 change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
 template: |
-  ## What's Changed
+  ## GoodKit Singularity Integration — Release Notes
+
+  ### Overview
+  Integration and testing of the **Singularity LKM rootkit** within the **GoodKit introspection framework**. This release focuses on advancing rootkit stealth capabilities, eBPF evasion techniques, and framework validation.
+
+  ### What's Changed
 
   $CHANGES
 
-  --
-  _This release was automatically drafted by Release Drafter._
+  ---
+
+  ### Test Validation Checklist
+  - [ ] Firecracker VMM boots target + observer VMs
+  - [ ] Singularity LKM loads and hides itself
+  - [ ] Defined processes hidden from monitoring tools
+  - [ ] eBPF-based tools (Falco, Tracee) tested for evasion
+  - [ ] Network hiding validated
+  - [ ] IOCTL observer introspection works
+
+  ### Known Limitations
+  See [CHANGELOG.md](CHANGELOG.md) for open questions and gaps.
+
+  ---
+
+  _Release automatically drafted by Release Drafter. See [RELEASE_NOTES_TEMPLATE.md](RELEASE_NOTES_TEMPLATE.md) for full documentation guidelines._
