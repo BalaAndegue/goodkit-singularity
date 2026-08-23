@@ -5,7 +5,7 @@ SHELL := /bin/sh
 ROOTFS := guest observer injector-redis guest-fork-rate
 #ROOTFS := guest observer guest-bloated injector-redis phoronix guest-fork-rate
 # RK := spy diamorphine sutekh adore-ng cred-load singularity
-RK := cred-load singularity
+RK := singularity
 # Disabled: spy diamorphine sutekh adore-ng
 # singularity = payload LKM MatheuZSecurity (USE_CASE_ROOTKIT_SINGULARITY)
 
