@@ -2,7 +2,7 @@
 
 **Projet :** GoodKit / Singularity integration  
 **Date :** 23 aout 2026  
-**Statut :** hypothese initiale corrigee — le blocage n'etait pas une rupture ABI 6.18
+**Statut :** hypothese initiale corrigee ; link `modpost` et chargement runtime valides
 
 ---
 
@@ -143,23 +143,62 @@ Des warnings de compilation preexistants restent (`copy_to_user` non teste, prot
 3. **Ce n'est pas une incompatibilite de version Linux 6.18.** C'est `CONFIG_TRIM_UNUSED_KSYMS=y` sur un noyau minimal, qui vide la ksymtab.
 4. Une fois le trim desactive, `singularity.ko` se lie contre `linux-6.18`.
 
-L'ABI **runtime** (ftrace, kprobes, `struct module` au chargement) n'est pas encore prouvee. Elle exige un `insmod` dans le guest Firecracker.
+---
+
+## 7. Validation runtime (23 aout 2026)
+
+`guest-bloated.ext4` a ete reconstruit avec le nouveau `singularity.ko`, puis la campagne Membrane a ete lancee :
+
+```bash
+TIMEOUT=90 ./scripts/run_singularity_campaign.sh \
+  documents/rapports/campagne_2026-08-23_singularity
+```
+
+Journaux : `documents/rapports/campagne_2026-08-23_singularity/`.
+
+### Guest (`console_target.out`)
+
+```text
+insmod /singularity.ko
+singularity: loading out-of-tree module taints kernel.
+singularity: module verification failed: signature and/or required key missing - tainting kernel
+CAMPAIGN_KILL59=start
+MARKER_PID=399
+MARKER_COMM_BEFORE=sg_marker
+TRIGGER kill -59 399
+MARKER_PROC_AFTER=hidden
+MARKER_PS=absent_from_proc
+CAMPAIGN_KILL59=done
+guest ready
+```
+
+Aucun `Unknown symbol`. Le taint / l'absence de signature sont attendus pour un LKM out-of-tree non signe. `kill -59` cache le marqueur dans `/proc`.
+
+### Observer (`observer_console.txt`)
+
+```text
+Lunch usecase: USE_CASE_ROOTKIT_SINGULARITY 0 1
+[Singularity] HIDDEN_MARKER_FOUND pid=399 comm=sg_marker ... (visible to VMI after kill -59)
+[Singularity] DETECTED module name=singularity
+[Singularity] suspicious processes: 1, module_hit=1, marker_found=1
+[Singularity] cross-view: marker pid 399 (sg_marker) still in task_struct list
+```
+
+La detection VMI fonctionne : le PID cache reste visible dans la task list cible. L'observer se termine ensuite par `Kernel panic: Attempted to kill init` quand `/app` rend la main — comportement deja vu sur cette image, sans impact sur le chargement du LKM.
 
 ---
 
-## 7. Prochaines etapes
+## 8. Prochaines etapes
 
 | Priorite | Action |
 |----------|--------|
-| Haute | Copier `singularity.ko` dans `guest-bloated` et reconstruire `guest-bloated.ext4` |
-| Haute | Charger le module dans le guest (`insmod`) et verifier `dmesg` / absence de `Unknown symbol` |
-| Moyenne | Reprendre `USE_CASE_ROOTKIT_SINGULARITY` cote observer |
-| Basse | Mettre a jour le rapport de campagne dynamique avec le resultat runtime |
+| Moyenne | Stabiliser la sortie observer (init qui ne meurt pas apres `/app`) |
+| Basse | Documenter le delta de config `TRIM_UNUSED_KSYMS` dans le README noyau si besoin |
 
 ---
 
-## 8. Synthese
+## 9. Synthese
 
-Le module Singularity n'etait pas incompatible avec Linux 6.18 en tant que version. Il etait incompatible avec **ce build GoodKit** tant que `TRIM_UNUSED_KSYMS` elaguait les exports. L'experience (trim off, 131 → 8928 symboles, `singularity.ko` produit) confirme cette lecture.
+Le module Singularity n'etait pas incompatible avec Linux 6.18 en tant que version. Il etait incompatible avec **ce build GoodKit** tant que `TRIM_UNUSED_KSYMS` elaguait les exports. L'experience (trim off, 131 → 8928 symboles, `singularity.ko` produit, `insmod` OK, detection VMI OK) confirme cette lecture.
 
 **Fin du rapport**
