@@ -1,0 +1,3 @@
+2026-08-22T09:27:04.794817159 [anonymous-instance:main] Running Firecracker v1.5.0
+[FIRECRACKER] Observer launch policy set (updated) to: ObserverWithTarget
+[FIRECRACKER] Observer launch policy set (updated) to: ObserverAfterTarget

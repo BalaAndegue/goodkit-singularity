@@ -1,0 +1,4 @@
+2026-08-22T09:27:04.796812789 [anonymous-instance:main] Running Firecracker v0.1.0
+2026-08-22T09:27:04.798388801 [anonymous-instance:main] running using the api
+2026-08-22T09:27:04.800933652 [anonymous-instance:main] Firecracker panicked at src/vmm/src/supervision/membrane.rs:90:14:
+Failed to parse membrane config: BuildMicroVMFromJson(ParseFromJson(BlockDevice(InvalidBlockDevicePath("../images_builder/rootfs/guest-bloated.ext4"))))

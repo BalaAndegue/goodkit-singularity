@@ -23,13 +23,18 @@ make kernel ioctl     # si use_case_singularity.c a changé
 make images
 ```
 
-Si `modpost` échoue avec des symboles « undefined », restaurer :
+Si `modpost` échoue avec des symboles « undefined », vérifier d'abord
+`linux-6.18/patch.config` : `CONFIG_TRIM_UNUSED_KSYMS` doit être désactivé.
+Cette option vide la ksymtab sur le noyau Firecracker minimal et empêche
+le link des LKM out-of-tree, sans que ce soit une rupture ABI 6.18.
 
-```bash
-cp linux-6.18/vmlinux.symvers linux-6.18/Module.symvers
+```text
+# CONFIG_TRIM_UNUSED_KSYMS is not set
 ```
 
-(`make rootkit` le fait automatiquement.)
+Puis recompiler le noyau (`make -C linux-6.18 vmlinux modules`) avant
+`make rootkit`. Copier `vmlinux.symvers` vers `Module.symvers` ne suffit
+pas : le trim retire aussi les symboles du `vmlinux` chargé par le guest.
 
 ## Exécution
 
