@@ -10,13 +10,15 @@ rm -f "$SOCK" "$ROOT/firecracker-main/Observer_n°0"
 : > "$OUT/firecracker.log"
 
 cd "$ROOT/firecracker-main"
-timeout --signal=TERM --kill-after=20s "${TIMEOUT:-90}" \
+timeout --foreground --signal=TERM --kill-after=20s "${TIMEOUT:-90}" \
+  stdbuf -oL -eL \
   ./target/release/firecracker \
     --api-sock "$SOCK" \
     --no-seccomp \
     --level Info \
     --log-path "$OUT/firecracker.log" \
-    --config-file ../cfg_singularity.yml \
+    --config-file "${CONFIG_FILE:-../cfg_singularity.yml}" \
+  < /dev/null \
   > "$OUT/console_target.out" 2>&1 || true
 
 [[ -f Observer_n°0 ]] && cp -f Observer_n°0 "$OUT/observer_console.txt"
@@ -25,4 +27,4 @@ ls -la "$OUT"
 echo "---- guest (insmod / panic) ----"
 grep -E 'insmod|guest ready|singularity|usercopy|panic|Modules linked' "$OUT/console_target.out" || true
 echo "---- observer (use case) ----"
-grep -E 'Lunch|Singularity|Running use|symbol|request_symbol' "$OUT/observer_console.txt" 2>/dev/null || true
+grep -E 'Lunch|Singularity|STEP1|STEP2|HIDDEN_MARKER|DETECTED module|cross-view' "$OUT/observer_console.txt" 2>/dev/null || true

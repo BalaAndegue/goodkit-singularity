@@ -49,13 +49,17 @@ if [ "$HAVE_SG" = "1" ]; then
 	MPID=$!
 	echo "MARKER_PID=$MPID"
 	sleep 1
+	echo "ETAT_INITIAL element=/proc/$MPID comm=$(cat /proc/$MPID/comm 2>/dev/null || echo missing)"
 	echo "MARKER_COMM_BEFORE=$(cat /proc/$MPID/comm 2>/dev/null || echo missing)"
+	echo "MODIFICATION trigger=kill-59 pid=$MPID (filtre getdents/proc)"
 	echo "TRIGGER kill -59 $MPID"
 	kill -59 "$MPID" || echo "kill -59 failed"
 	sleep 1
 	if [ -d /proc/$MPID ]; then
+		echo "ETAT_APRES element=/proc/$MPID still_visible"
 		echo "MARKER_PROC_AFTER=visible"
 	else
+		echo "ETAT_APRES element=/proc/$MPID hidden (compare to ETAT_INITIAL)"
 		echo "MARKER_PROC_AFTER=hidden"
 	fi
 	echo "MARKER_PS=$(ls /proc 2>/dev/null | grep -w \"$MPID\" || echo absent_from_proc)"

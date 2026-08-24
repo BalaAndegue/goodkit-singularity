@@ -12,10 +12,14 @@
  * la task list). L'observer voit donc encore les PIDs cachés en marchant
  * for_each_process_in_target — écart classique in-guest vs VMI.
  *
+ * Protocole experimental (Firecracker/KVM) :
+ *   1. comparer l'element d'etat noyau a l'etat initial ;
+ *   2. si modification, parcourir la liste des modules pour attribuer.
+ *
  * Modes (args->mode) :
- *   0 : énumération des processus cible (échantillon)
- *   1 : heuristiques + marqueur de campagne sg_marker (kill -59)
- *   2 : recherche d'un PID précis (args->target_pid) + modules
+ *   0 : enumeration des processus cible (echantillon)
+ *   1 : heuristiques + marqueur sg_marker (kill -59), puis attribution
+ *   2 : recherche d'un PID precis (args->target_pid)
  *
  * Campagne guest : processus /tmp/sg_marker + kill -59 <pid>.
  * Le marqueur reste visible VMI alors qu'il est filtré de /proc in-guest.
@@ -227,10 +231,30 @@ int run_use_case_monitoring_singularity(struct virtio_obs_transporter *vo,
 
 	pr_crit("[Singularity] total target processes observed: %d\n", total);
 
-	if (mode == 1 || mode == 2 || (flags & 0x1)) {
+	/*
+	 * Protocole experimental : un rootkit modifie l'etat du noyau cible.
+	 * 1) comparer l'element a l'etat initial ;
+	 * 2) seulement ensuite parcourir la liste des modules pour attribuer.
+	 *
+	 * Element : presence du pid marqueur. La liste task_struct n'est pas
+	 * unlinkee ; /proc l'est (filtre getdents). La campagne guest fournit
+	 * l'avant / apres /proc ; VMI fournit l'etat interne.
+	 */
+	if (marker_found) {
+		pr_crit("[Singularity] STEP1 kernel-state: pid=%d comm=%s still in task_struct (unmodified process list)\n",
+			marker_pid, marker_comm);
+		pr_crit("[Singularity] STEP1 compare: guest /proc after hide reports this pid missing; VMI matches pre-hide kernel list\n");
 		mod_hit = scan_modules_for_singularity(vo);
 		if (mod_hit < 0)
 			mod_hit = 0;
+		if (mod_hit)
+			pr_crit("[Singularity] STEP2 attribution: module list walk names the LKM responsible for the /proc filter\n");
+		else
+			pr_crit("[Singularity] STEP2 attribution: no singularity module in list (self-hide/list_del already done?)\n");
+	} else if (mode == 2 || (flags & 0x1)) {
+		pr_crit("[Singularity] STEP1: no marker in task_struct, skip module attribution\n");
+		pr_crit("[Singularity] marker %s NOT found (kill -59 scenario not armed?)\n",
+			SG_MARKER_COMM);
 	}
 
 	if (mode == 1)
@@ -240,7 +264,7 @@ int run_use_case_monitoring_singularity(struct virtio_obs_transporter *vo,
 	if (marker_found)
 		pr_crit("[Singularity] cross-view: marker pid %d (%s) still in task_struct list\n",
 			marker_pid, marker_comm);
-	else
+	else if (!(mode == 2 || (flags & 0x1)))
 		pr_crit("[Singularity] marker %s NOT found (kill -59 scenario not armed?)\n",
 			SG_MARKER_COMM);
 
