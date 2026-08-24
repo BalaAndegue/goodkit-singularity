@@ -110,3 +110,15 @@ linux-6.18/Module.symvers
 linux-6.18/modules.builtin
 linux-6.18/modules.builtin.modinfo
 firecracker-main/target/
+
+# LaTeX auxiliaires
+rapport_singularity.aux
+rapport_singularity.log
+rapport_singularity.out
+rapport_singularity.toc
+rapport_singularity.lof
+rapport_singularity.lot
+*.aux
+*.toc
+*.lof
+*.lot

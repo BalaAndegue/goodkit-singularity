@@ -2,7 +2,7 @@
 
 **Projet :** GoodKit / Singularity integration  
 **Date :** 23 aout 2026  
-**Statut :** hypothese initiale corrigee ; link `modpost` et chargement runtime valides
+**Statut :** hypothese initiale corrigee ; link `modpost` et chargement runtime valides (rejeu terminal Cursor OK)
 
 ---
 
@@ -185,6 +185,28 @@ Lunch usecase: USE_CASE_ROOTKIT_SINGULARITY 0 1
 ```
 
 La detection VMI fonctionne : le PID cache reste visible dans la task list cible. L'observer se termine ensuite par `Kernel panic: Attempted to kill init` quand `/app` rend la main — comportement deja vu sur cette image, sans impact sur le chargement du LKM.
+
+### Rejeu terminal Cursor (soir, config normale)
+
+Les relances depuis le terminal Cursor tombaient a 448 octets (`Parsed VM resources` seulement). Cause : `timeout` placait Firecracker dans un nouveau groupe de processus ; le binaire lisait encore le TTY et recevait SIGTTIN. Les runs hors TTY aboutissaient.
+
+Correctif dans `scripts/run_singularity_campaign.sh` : `timeout --foreground` et stdin sur `/dev/null`.
+
+Rejeu dans le terminal Cursor, config 1024+2048 MiB :
+
+```text
+/tmp/campagne_soir5  (copie : documents/rapports/campagne_2026-08-23_soir5/)
+console_target.out : 18246 octets
+Target VM built in 74329 us
+insmod /singularity.ko
+MARKER_PID=399 MARKER_PROC_AFTER=hidden
+guest ready
+HIDDEN_MARKER_FOUND pid=399 comm=sg_marker
+DETECTED module name=singularity
+cross-view: marker pid 399 still in task_struct list
+```
+
+Aucun `Unknown symbol`. Le taint / l'absence de signature restent attendus.
 
 ---
 

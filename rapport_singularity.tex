@@ -1,46 +1,57 @@
 % -*- latex -*-
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt,a4paper,oneside,openany]{report}
 
-% =========================================================
-% PACKAGES TYPOGRAPHIQUES & STRUCTURE
-% =========================================================
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[french]{babel}
 \usepackage{geometry}
-\geometry{margin=2.5cm, headheight=14pt}
+\geometry{margin=2.5cm, headheight=15pt, top=2.4cm, bottom=2.6cm}
 
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{lmodern}
-\usepackage{microtype} % Améliore grandement le rendu des blocs de texte
+\usepackage{microtype}
 \usepackage{csquotes}
-\usepackage{float}
-\usepackage{booktabs}  % Tableaux professionnels
-\usepackage{xurl}      % Découpe propre des longues URL
-\usepackage{fancyhdr}  % Gestion professionnelle des en-têtes/pieds
-\usepackage{lastpage}  % Pour afficher "Page X sur Y"
-
-% Police moderne et épurée pour le code
-\usepackage[scaled=0.9]{inconsolata}
-
-% =========================================================
-% CONFIGURATION DES EN-TÊTES ET PIEDS DE PAGE
-% =========================================================
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\small \textit{GoodKit --- Use case `Singularity`}}
-\rhead{\small \textit{Rapport d'État d'Avancement}}
-\rfoot{\small Page \thepage\ sur \pageref{LastPage}}
-\lfoot{\small \textit{Laboratoire BÉTALAB}}
-\renewcommand{\headrulewidth}{0.3pt}
-\renewcommand{\footrulewidth}{0.3pt}
-
-% =========================================================
-% CONFIGURATION DES COULEURS ET DES CODES (LISTINGS)
-% =========================================================
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{placeins}
 \usepackage{xcolor}
 \usepackage{listings}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\graphicspath{{documents/rapports/figures/}}
+
+\usepackage{float}
+\makeatletter
+\renewcommand{\fps@figure}{t}
+\renewcommand{\fps@table}{t}
+\makeatother
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{0.92}
+\setcounter{bottomnumber}{0}
+\renewcommand{\bottomfraction}{0}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\captionsetup{font=small, labelfont=bf, skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small \textit{GOODKIT : cas d'usage Singularity}}
+\rhead{\small \textit{Rapport, BetaLab}}
+\lfoot{\small \textit{Bala Andegue}}
+\rfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
 
 \definecolor{codebg}{RGB}{248, 249, 250}
 \definecolor{coderule}{RGB}{218, 222, 225}
@@ -48,225 +59,642 @@
 \definecolor{commentcolor}{RGB}{90, 115, 90}
 \definecolor{stringcolor}{RGB}{150, 35, 35}
 \definecolor{numbercolor}{RGB}{140, 140, 140}
+\definecolor{navy}{RGB}{27, 42, 74}
+\definecolor{gold}{RGB}{201, 162, 39}
+\definecolor{boxfill}{RGB}{245, 247, 250}
+\definecolor{okgreen}{RGB}{36, 130, 85}
+\definecolor{badred}{RGB}{170, 55, 55}
 
 \lstdefinestyle{goodkitstyle}{
-backgroundcolor=\color{codebg},
-frame=single,
-rulecolor=\color{coderule},
-basicstyle=\ttfamily\small,
-columns=flexible,
-keywordstyle=\color{keywordcolor}\bfseries,
-commentstyle=\color{commentcolor}\itshape,
-stringstyle=\color{stringcolor},
-numbers=left,
-numberstyle=\tiny\color{numbercolor},
-stepnumber=1,
-numbersep=10pt,
-showspaces=false,
-showstringspaces=false,
-showtabs=false,
-breaklines=true,
-breakatwhitespace=true,
-tabsize=4,
-captionpos=b,
-xleftmargin=12pt,
-framexleftmargin=4pt
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{coderule},
+  basicstyle=\ttfamily\small,
+  columns=flexible,
+  keywordstyle=\color{keywordcolor}\bfseries,
+  commentstyle=\color{commentcolor}\itshape,
+  stringstyle=\color{stringcolor},
+  numbers=left,
+  numberstyle=\tiny\color{numbercolor},
+  numbersep=8pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=4,
+  captionpos=b,
+  xleftmargin=12pt,
+  framexleftmargin=4pt
 }
+\lstset{style=goodkitstyle}
 
-\lstset{style=goodkitstyle, language=C}
-
-% =========================================================
-% HYPERREF (Toujours en dernier)
-% =========================================================
-\usepackage{hyperref}
-\hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    citecolor=blue,
-    urlcolor=blue
-}
-
-% =========================================================
-% DESIGN DES TITRES DE SECTIONS
-% =========================================================
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}
+  {\large\textsc{\chaptertitlename}\ \thechapter}
+  {0.6em}
+  {\Huge}
+  [\vspace{0.4em}{\titlerule[0.8pt]}]
 \titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}[{\titlerule[0.2pt]}]
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
 
-% =========================================================
-% INFORMATIONS DU DOCUMENT
-% =========================================================
-\title{\vspace{-1cm} \textbf{\Large Rapport d’État d’Avancement} \\ [0.3cm] \large Blocs d'Architecture pour l'Intégration du Cas d'Usage \texttt{Singularity} dans GoodKit}
-\author{\textbf{Bala Andegue} \\ Chercheur étudiant, BÉTALAB \\ Sous la supervision du \textbf{Prof. Alain Tchana}}
-\date{\small 2 juin 2026}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Intégration de Singularity comme cas d'usage VMI dans GOODKIT},
+  pdfauthor={Bala Andegue}
+}
 
-% =========================================================
-% DOCUMENT
-% =========================================================
 \begin{document}
 
-\maketitle
-\thispagestyle{plain} % Pas d'en-tête sur la première page
-
-\begin{center}
-    \rule{\textwidth}{0.4pt}
-\end{center}
-\textbf{Résumé ---} Ce rapport technique documente les travaux d’ingénierie système menés au sein du laboratoire BÉTALAB visant à intégrer le cas d'usage \texttt{Singularity} dans la plateforme de sécurité et d'observation de machines virtuelles GoodKit. Nous détaillons ici la méthodologie d'analyse du transporteur \texttt{virtio\_observer}, la cartographie des fichiers modifiés et créés dans l'espace utilisateur (\textit{userland}) et l'espace noyau (\textit{kernel space}), ainsi que la validation statique par compilation des artefacts issus du noyau Linux 6.18 modifié.
-\begin{center}
-    \rule{\textwidth}{0.4pt}
-\end{center}
-
-\vspace{0.4cm}
-
-\section{Introduction}
-Le projet GoodKit a pour vocation de fournir un environnement d'observation sécurisé de machines virtuelles capable d'analyser le comportement de charges virulentes. L'objectif de ces travaux est d'enrichir cette plateforme avec un cas d'usage concret basé sur le Proof-of-Concept du rootkit furtif \textit{Singularity} \cite{singularity-poc}. 
-
-Ce document dresse un état des lieux rigoureux de la transition entre la phase d'analyse de l'existant et la mise en place de l'échafaudage logiciel nécessaire au déclenchement de ce scénario d'attaque contrôlé.
-
-\section{Objectifs de la Phase d'Intégration}
-Les jalons techniques ciblés pour cette phase se déclinent comme suit :
-\begin{itemize}[leftmargin=*,itemsep=0.2em]
-    \item \textbf{Ancrage noyau} : Implanter le squelette du cas d'usage \texttt{Singularity} au sein de l'arborescence des pilotes virtio du noyau Linux modifié.
-    \item \textbf{Abstraction UAPI} : Exposer le déclenchement du cas d'usage vers l'espace utilisateur via l'interface générique \texttt{ioctl\_injector}.
-    \item \textbf{Validation statique} : Assurer la compilation exempte d'erreurs du module noyau et de l'outil de contrôle applicatif.
-    \item \textbf{Préparation expérimentale} : Configurer l'environnement local pour l'exécution dynamique et la capture des traces comportementales.
-\end{itemize}
-
-\section{Ressources et Liens Référencés}
-L'ensemble des développements s'appuie sur les ressources partagées suivantes :
-\begin{itemize}[leftmargin=*,itemsep=0.2em]
-    \item \textbf{Dépôt de référence Singularity} : Preuve de concept du rootkit Linux \cite{singularity-poc} ;
-    \item \textbf{Distribution GoodKit} : Version socle du noyau et des modules fournie par le Professeur Alain Tchana \cite{goodkit-distribution} ;
-    \item \textbf{Workspace de développement} : Environnement configuré dans le répertoire local \texttt{/home/ndoumin/Téléchargements/vmobserver/vmobserver-membrane}.
-\end{itemize}
-
-\section{Méthodologie et Analyse Architecturale}
-La démarche d'intégration a exigé une compréhension fine des interfaces de communication asynchrones basées sur Virtio sous Linux.
-
-\subsection{Analyse du transporteur \texttt{virtio\_observer}}
-Le framework GoodKit s'appuie sur un mécanisme de transport nommé \texttt{virtio\_observer} qui fait le pont entre la machine virtuelle observée et l'hyperviseur. L'analyse du code source a permis d'isoler les points de couplage critiques :
-\begin{itemize}[leftmargin=*,itemsep=0.2em]
-    \item \textbf{Routage noyau} : Le fichier \texttt{virtio\_observer\_transporter.c} centralise le traitement des requêtes issues du mode utilisateur via un commutateur (\textit{dispatcher}) d'appels IOCTL.
-    \item \textbf{Contrats d'interface} : Le fichier d'en-tête UAPI \texttt{virtio\_observer\_transporter.h} fixe les structures de données échangées, garantissant l'alignement des types entre le noyau et l'application d'injection.
-    \item \textbf{Déclenchement Applicatif} : L'outil \texttt{ioctl\_injector} traduit les commandes de haut niveau de l'opérateur en requêtes système formatées.
-\end{itemize}
-
-\subsection{Workflow d'intégration}
-L'ajout du cas d'usage s'est structuré selon une approche descendante :
-\begin{enumerate}[leftmargin=*,itemsep=0.2em]
-    \item Isolation de la logique de surveillance dans un sous-module noyau dédié (\texttt{use\_case\_singularity.c}).
-    \item Déclaration d'un nouvel opcode IOCTL unique associé aux arguments du rootkit.
-    \item Modification du gestionnaire de requêtes du pilote de transport pour intercepter ce nouvel opcode.
-    \item Extension de la machine à états de l'injecteur utilisateur afin de lui permettre d'ouvrir le descripteur de fichier du périphérique et d'émettre la commande.
-\end{enumerate}
-
-\section{Cartographie des Fichiers du Projet}
-
-L'implémentation a nécessité la création de nouveaux fichiers sources ainsi que la modification de fichiers d'infrastructure existants.
-
-\subsection{Fichiers créés}
-\begin{table}[H]
+\begin{titlepage}
 \centering
+\vspace*{0.2cm}
+\includegraphics[width=0.36\textwidth]{betalab_logo.png}\\[0.7cm]
+{\normalsize Laboratoire BetaLab}\\[0.35cm]
+{\normalsize Encadrement académique : Pr.\ Alain Tchana}\\[0.12cm]
+{\normalsize Encadrement laboratoire : Dr Bessala Bessala Parfait Célestin}\\[0.85cm]
+{\rule{\textwidth}{0.9pt}}\\[0.45cm]
+{\Huge\bfseries Intégration de Singularity}\\[0.22cm]
+{\Huge\bfseries comme cas d'usage VMI}\\[0.22cm]
+{\Huge\bfseries dans GOODKIT}\\[0.4cm]
+{\Large Rapport}\\[0.4cm]
+{\rule{\textwidth}{0.9pt}}\\[0.9cm]
+{\large Bala Andegue}\\[0.25cm]
+{\normalsize Cadre scientifique : \emph{Inside Out: A Paradigm Shift In Live VM Introspection}}\\[0.2cm]
+{\small Dufy Teguia, Louis Duval, Teo Pisenti, Kahina Lazri,}\\[0.08cm]
+{\small Daniel Hagimont, Thomas Pasquier, Renaud Lachaize, Alain Tchana}\\[0.35cm]
+{\normalsize Dépôt de ce travail : \url{https://github.com/BalaAndegue/goodkit-singularity}}\\[1.4cm]
+
+\begin{minipage}{0.90\textwidth}
+\setstretch{1.12}
 \small
-\begin{tabular}{lp{8cm}}
+\noindent\textbf{Résumé.}
+Ce rapport décrit l'intégration du module noyau Singularity comme cas d'usage de détection hors de la cible dans GOODKIT, sur Firecracker et KVM. Un rootkit modifie un élément d'état noyau (ici la vue \texttt{/proc} d'un pid). L'observeur compare cet élément à l'état initial, puis parcourt la liste des modules pour nommer le responsable. La campagne confirme le pid~399 encore présent dans \texttt{task\_struct} après hide, et le module \texttt{singularity} comme attribut. Ce travail s'inscrit dans le cadre publié par Teguia et al.\ \cite{teguia2026}.
+\end{minipage}
+
+\vfill
+{\small BetaLab, 2026}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\chapter*{Sigles et acronymes}
+\label{chap:sigles}
+\addcontentsline{toc}{chapter}{Sigles et acronymes}
+
+Les définitions ci-dessous sont celles utilisées dans ce rapport.
+
+\begin{table}[h]
+\centering
+\caption{Sigles et acronymes.}
+\label{tab:sigles}
+\small
+\begin{tabularx}{\textwidth}{lX}
 \toprule
-\textbf{Chemin du fichier créé} & \textbf{Rôle au sein de l'architecture} \\
+\textbf{Sigle} & \textbf{Définition} \\
 \midrule
-\texttt{linux-6.18/drivers/virtio/virtio\_observer/use\_case\_singularity.c} & Contient la logique d'exécution noyau spécifique à Singularity. \\
-\texttt{linux-6.18/include/uapi/linux/virtio\_observer\_uc\_rootkit\_singularity.h} & Spécifie les structures de données et types partagés pour l'UAPI. \\
+API & Application Programming Interface, interface de programmation \\
+BSS & Block Started by Symbol, segment noyau des données non initialisées \\
+CIFRE & Convention industrielle de formation par la recherche \\
+eBPF & extended Berkeley Packet Filter \\
+GKBUILDER & Composant GOODKIT de construction des VM et de politique mémoire \\
+GKMODULE / LIBGK & Module invité et API d'introspection GOODKIT \\
+GKPROBE & Sondes et actionneurs GOODKIT côté VMM \\
+GOODKIT & Cadre d'introspection live de machines virtuelles décrit dans \cite{teguia2026} \\
+HVA & Host Virtual Address, adresse virtuelle côté hôte / VMM \\
+IOCTL & Input/Output Control, appel de contrôle d'un périphérique \\
+KVM & Kernel-based Virtual Machine \\
+LIG & Laboratoire d'informatique de Grenoble \\
+LKRG & Linux Kernel Runtime Guard \\
+LKM & Loadable Kernel Module, module noyau chargeable \\
+LVMI & Live Virtual Machine Introspection, introspection live de VM \\
+PID & Process Identifier, identifiant de processus \\
+UAPI & User API, en-têtes partagés entre noyau et espace utilisateur \\
+VM & Virtual Machine, machine virtuelle \\
+VMI & Virtual Machine Introspection, introspection de machine virtuelle \\
+VMM & Virtual Machine Monitor, moniteur de machines virtuelles (ici Firecracker) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les journaux de campagne utilisent aussi \texttt{STEP1} (comparaison de l'élément d'état noyau à l'état initial) et \texttt{STEP2} (attribution par parcours de la liste des modules).
+
+\chapter{Introduction}
+\label{chap:intro}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{obs_outside.jpg}
+\caption{Un observeur placé dans la cible peut être désactivé ou trompé par un malware in-guest. GOODKIT place l'observeur hors de cette machine. Figure du cadre GOODKIT \cite{teguia2026}.}
+\label{fig:motivation}
+\end{figure}
+
+GOODKIT est un cadre d'introspection live de machines virtuelles (LVMI) conçu pour le cloud multi-locataire \cite{teguia2026}. Ses auteurs sont Dufy Teguia, Louis Duval, Teo Pisenti, Kahina Lazri, Daniel Hagimont, Thomas Pasquier, Renaud Lachaize et Alain Tchana, affiliés à Univ.\ Grenoble Alpes (LIG), Orange Research, l'IRIT (Toulouse) et l'University of British Columbia. Le papier de référence, \emph{Inside Out: A Paradigm Shift In Live VM Introspection}, pose trois exigences : un faible surcoût, une isolation forte vis-à-vis de l'invité et du fournisseur, et le comblement du gap sémantique entre octets de mémoire et abstractions système.
+
+Ce rapport, mené au laboratoire BetaLab sous la direction du professeur Alain Tchana et l'encadrement du Dr Bessala Bessala Parfait Célestin, n'ajoute pas un nouveau cadre. Le professeur Alain Tchana a recommandé d'instancier Singularity comme cas d'usage de GOODKIT. Ce travail en mène l'intégration à son terme. Dufy Teguia, premier auteur du cadre \cite{teguia2026}, a été consulté pour un avis technique sur cette recommandation ; il n'encadre pas ce rapport.
+
+Le cas d'usage est la détection d'un rootkit LKM réel, Singularity \cite{singularity-poc}, depuis un observeur GOODKIT. Le papier évalue déjà quatre rootkits (Diamorphine, Adore-ng, Spy, Sutekh). Singularity n'y figure pas. Il joue ici le même rôle expérimental : un malware qui ment à \texttt{/proc} tout en laissant le processus dans la liste des \texttt{task\_struct}.
+
+Le code de cette intégration est public :
+\url{https://github.com/BalaAndegue/goodkit-singularity}.
+Le payload vendorisé reste celui de MatheuZSecurity \cite{singularity-poc}.
+
+Le fil conducteur est donc celui du papier. Lire des octets ne suffit pas. Il faut la table des symboles et le format des structures. L'observeur parcourt \texttt{for\_each\_process\_in\_target}, exactement l'API illustrée en annexe du papier, plutôt que l'arbre \texttt{/proc}. Singularity filtre \texttt{/proc}. Il ne retire pas le processus de la liste du scheduler. La campagne mesure cet écart.
+
+Le chapitre~\ref{chap:sigles} définit les sigles. Le chapitre~\ref{chap:contexte} replace le travail dans GOODKIT. Le chapitre~\ref{chap:etatart} reprend la taxonomie du papier (observeur in-guest, dans la VMM, hors VMM). Les chapitres~\ref{chap:plateforme} et~\ref{chap:telemetry} décrivent l'architecture, les sondes et la télémétrie. Les chapitres~\ref{chap:singularity} à~\ref{chap:resultats} détaillent le payload, l'intégration et les résultats. Le chapitre~\ref{chap:discussion} dit ce que ces résultats autorisent à conclure.
+
+\chapter{Contexte GOODKIT}
+\label{chap:contexte}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{vmm_architecture_observer.jpg}
+\caption{Observeur colocalisé avec la VMM : même processus Firecracker, isolation de machine virtuelle, accès à la mémoire cible sous politique. Figure du cadre GOODKIT \cite{teguia2026}.}
+\label{fig:vmi}
+\end{figure}
+
+\section{Où placer un observeur}
+
+Le papier distingue trois placements \cite{teguia2026}. Un observeur in-guest a des performances natives et pas de gap sémantique, mais un invité compromis peut le couper ou le tromper (figure~\ref{fig:motivation}). Un observeur embarqué dans la VMM a un accès direct à la mémoire et aux événements, mais il grossit la base de confiance et n'isole pas les observeurs entre eux. Un observeur dans une autre instance de VMM (souvent via LibVMI) isole bien, au prix de pauses fréquentes, de modifications d'hyperviseur et de traversées coûteuses.
+
+GOODKIT choisit un quatrième point. L'observeur est une machine virtuelle invité normale, gérée par \emph{la même} VMM que la cible (figure~\ref{fig:vmi}). Des régions de la RAM cible sont mappées dans l'observeur sous politique. Du point de vue de l'observeur, l'introspection ressemble à un accès mémoire natif. L'isolation reste celle d'une VM. L'hyperviseur (KVM) n'est pas modifié. Les mécanismes vivent dans l'espace utilisateur de la VMM (Firecracker) et dans les VM observeurs.
+
+\section{Gap sémantique et cohérence}
+
+Le gap sémantique est le décalage entre les bits visibles depuis l'extérieur et l'état interne de l'invité. Pour une liste de processus, GOODKIT s'appuie sur \texttt{init\_task}, le layout de \texttt{task\_struct}, et, dans le papier, la prise du verrou \texttt{tasklist\_lock} avant le parcours. Deux vues du même phénomène existent alors.
+
+\begin{table}[t]
+\centering
+\caption{Deux vues du phénomène processus. GOODKIT lit la seconde.}
+\label{tab:deux-vues}
+\small
+\begin{tabularx}{\textwidth}{lXl}
+\toprule
+\textbf{Vue} & \textbf{Source} & \textbf{Contrôlable par un LKM} \\
+\midrule
+In-guest & \texttt{/proc}, \texttt{ps}, \texttt{lsmod} & oui (\texttt{getdents}, \texttt{procfs}) \\
+VMI      & liste \texttt{task\_struct}, liste \texttt{module} & seulement si unlink de ces listes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le papier insiste aussi sur la cohérence : lire une structure en cours de mutation donne un résultat faux. LibVMI pause souvent la VM. GOODKIT agit comme une entité de la cible et prend les verrous quand la structure est partagée. Le walker Singularity prend \texttt{tasklist\_lock} via \texttt{obs\_qrspin\_lock} avant \texttt{for\_each\_process\_in\_target}, puis le relâche. C'est une lecture ponctuelle, pas un stream GKPROBE.
+
+\section{Objectif}
+
+Montrer, dans GOODKIT sur Firecracker et KVM, qu'un LKM réel peut être chargé dans la cible, modifier un élément d'état noyau (la vue \texttt{/proc} d'un pid), et que l'observeur (1) compare cet élément à l'état initial puis (2) parcourt la liste des modules pour nommer le responsable. Ce n'est pas une évaluation Phoronix. C'est le protocole expérimental retenu pour Singularity, sur le banc recommandé (Firecracker et KVM).
+
+\chapter{État de l'art}
+\label{chap:etatart}
+
+Ce chapitre suit le papier. Il ne dresse pas un panorama de la cybersécurité.
+
+Garfinkel et Rosenblum posent l'IDS hors de la cible \cite{garfinkel2003}. Payne et LibVMI donnent l'outillage concret d'inspection, au prix de pauses et, dans beaucoup de déploiements, de modifications KVM \cite{payne2007,teguia2026}. Bauman, Ayoade et Lin organisent le champ et le gap sémantique \cite{bauman2015}. Fu et Lin (EXTERIOR) et Hofmann et al.\ (OSck) restent du côté hors invité \cite{fu2013,hofmann2011}. Asrigo, Litty et Lie formulent déjà l'observation de processus cachés via le VMM \cite{asrigo2006}.
+
+Le papier GOODKIT classe ces systèmes selon le placement et montre qu'aucun ne combine à la fois vitesse, isolation vis-à-vis de l'invité \emph{et} du fournisseur, et déploiement sans toucher l'hyperviseur. C'est ce vide que GOODKIT vise. Firecracker est la VMM retenue : processus léger, microVM, isolation \cite{agache2020}. Thalheim et al.\ (vmsh) explorent l'attachement d'outils à une VM déjà lancée \cite{thalheim2022} : proche de la side-VM, distinct de la colocation dès le démarrage.
+
+Les rootkits du papier (Diamorphine, Adore-ng, Spy, Sutekh) accrochent \texttt{kill}, \texttt{getdents}, des notifiers clavier ou la table des \texttt{file\_operations} de \texttt{/proc}. Singularity appartient à la même famille : il ment à \texttt{/proc} par des hooks. Il n'est pas un malware qui s'installe dans l'hyperviseur.
+
+\chapter{Plateforme}
+\label{chap:plateforme}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{observer_framework_page3.jpg}
+\caption{Architecture observeur, canal de transport et sondes côté VMM. \texttt{TransporterFrontend} (invité observeur) communique avec \texttt{TransporterBackend} (VMM). Les sondes s'enregistrent sur des interfaces dédiées. Figure du cadre GOODKIT \cite{teguia2026}.}
+\label{fig:archi}
+\end{figure}
+
+\section{Assemblage}
+
+La figure~\ref{fig:archi} est le schéma de référence. Côté observeur : un module utilisateur, un parseur de requêtes, un gestionnaire de sondes invité, un gestionnaire de requêtes, le frontal de transport. Côté VMM : \texttt{VMObserver}, le contrôleur de transport, le gestionnaire de sondes VMM, le dorsal de transport. Le papier nomme ces pièces GKMODULE et LIBGK (API d'introspection), GKBUILDER (construction et politique mémoire) et GKPROBE (sondes et actionneurs dans la VMM).
+
+Le cas d'usage Singularity s'accroche à cette API. L'IOCTL 21, \path{GOODKIT_IOC_USE_CASE_ROOTKIT_SINGULARITY}, déclenche \path{use_case_singularity.c}. Ce fichier n'ouvre pas \texttt{/proc}. Il appelle \path{for_each_process_in_target}, le même primitive que le listing du papier pour parcourir les \texttt{task\_struct}.
+
+Firecracker héberge les deux microVM (figure~\ref{fig:fc}). La configuration \path{cfg_singularity.yml} fixe 1024~MiB pour la cible, 2048~MiB pour l'observeur, le noyau linux-6.18 et les rootfs \path{guest-bloated.ext4} et \path{observer.ext4}. Le script \path{scripts/run_singularity_campaign.sh} lance Firecracker avec le socket API. Le talon \texttt{--no-api} de ce fork est vide.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{firecracker.png}
+\caption{Firecracker, VMM de processus utilisée par GOODKIT pour colocaliser cible et observeur \cite{agache2020,teguia2026}.}
+\label{fig:fc}
+\end{figure}
+
+\section{Mémoire projetée}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.70\textwidth]{observer_mem_access.jpg}
+\caption{Accès mémoire de l'observeur à la RAM cible : mapping dans l'espace observeur, translation par régions. Figure du cadre GOODKIT \cite{teguia2026}.}
+\label{fig:memoire}
+\end{figure}
+
+La figure~\ref{fig:memoire} correspond au mapping décrit dans le papier (régions HVA de la VMM exposées à l'observeur). Dans la campagne, l'observeur ouvre le device mémoire, lit une taille de 1~GiB, mappe à \texttt{0x7f51bd518000}, puis émet l'IOCTL. Il n'y a pas de dump hors ligne.
+
+\chapter{Sondes, flux et télémétrie}
+\label{chap:telemetry}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{observer_framework_stream.jpg}
+\caption{Flux d'une requête d'observation : création du stream, parse du type, allocation d'une région résultat, boucle frontal de transport vers dorsal VMM jusqu'à la condition (durée ou nombre de lectures). Figure du cadre GOODKIT \cite{teguia2026}.}
+\label{fig:stream}
+\end{figure}
+
+\section{Ce que le papier prévoit}
+
+GOODKIT ne se limite pas à un ioctl unique. GKPROBE expose des sondes configurables (I/O disque, sorties de VM, événements noyau). Un observeur ouvre un \emph{stream} : durée limitée ou nombre de lectures limité. Chaque itération envoie une requête par le frontal de transport, le dorsal la dispatch vers la sonde, le résultat revient dans une région mémoire lue par \texttt{listen\_to\_stream} (figure~\ref{fig:stream}). Dans le papier, le flux \texttt{blk\_probe} alimente un classifieur de rançongiciel (SVM, F1 de 0,76 sur RanSAP). Les métriques de plus haut niveau sont dérivées du flux brut.
+
+\section{Ce qui est utilisé ici}
+
+Le cas Singularity n'ouvre pas encore un stream GKPROBE. Il fait une lecture VMI ponctuelle de la liste des tâches et de la liste des modules. Les traces utiles sont donc les consoles Firecracker (cible et observeur).
+
+C'est précisément le point où un script Python est pertinent, sans être obligatoire pour la détection elle-même. Le script \path{scripts/figures_rapport.py} parse les consoles de campagne (\texttt{MARKER\_PID}, \texttt{HIDDEN\_MARKER\_FOUND}, \texttt{STEP1}, \texttt{STEP2}, temps de construction) et produit les diagrammes du chapitre~\ref{chap:resultats}. Un run mort (console d'environ 448 octets) se distingue d'un run vivant (18\,246 octets). Plus tard, le même style de script pourra consommer un stream GKPROBE si l'on instrumente sockets, eBPF ou I/O. Ce n'est pas un substitut au walker noyau. C'est la couche d'exploitation des traces, alignée sur la manière dont le papier dérive des métriques à partir des sondes.
+
+\chapter{Le cas d'usage Singularity}
+\label{chap:singularity}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{obs_outside_security.jpg}
+\caption{Scénario de sécurité : l'observeur hors cible continue de voir un état que le malware soustrait aux interfaces in-guest. Figure du cadre GOODKIT \cite{teguia2026}.}
+\label{fig:cas-rootkit}
+\end{figure}
+
+Le papier montre que Diamorphine accroche \texttt{kill} (hide et unhide) et \texttt{getdents} pour retirer des processus de \texttt{/proc}. Sutekh accroche d'autres syscalls. Adore-ng altère les \texttt{file\_operations} de \texttt{/proc}. Singularity appartient à cette lignée (figure~\ref{fig:cas-rootkit}) : filtres \texttt{getdents} et \texttt{/proc}, masquage de fichiers, \texttt{list\_del} du module après environ cinq secondes, hooks réseau (port 8081), maps eBPF, reset de \texttt{dmesg}, contournement LKRG.
+
+Le walker actuel ne lit que les \texttt{task\_struct} et, dans une fenêtre courte, la liste des modules. Le tableau~\ref{tab:surfaces} sépare ce que Singularity cache de ce que GOODKIT détecte aujourd'hui.
+
+\begin{table}[t]
+\centering
+\caption{Surfaces de Singularity et portée de la détection GOODKIT dans ce travail.}
+\label{tab:surfaces}
+\small
+\begin{tabularx}{\textwidth}{lXcc}
+\toprule
+\textbf{Surface} & \textbf{Technique} & \textbf{\texttt{/proc}} & \textbf{VMI} \\
+\midrule
+Processus \texttt{sg\_marker} & filtres \texttt{getdents} / \texttt{/proc} & non & oui \\
+Fichiers / dossiers & \texttt{getdents} & non & non \\
+Module \texttt{.ko} & \texttt{list\_del} après $\sim$5~s & non & oui, 5~s \\
+Socket 8081 & hooks réseau & non & non \\
+Traces eBPF & \texttt{pinned\_list} / \texttt{prog\_idr} & partiel & non \\
+Journaux \texttt{dmesg} & reset du buffer & non & non \\
+LKRG & hooks notifiers & sans objet & hors périmètre \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le processus caché n'est pas un binaire nommé \texttt{sg\_marker}. C'est un \texttt{sleep} dont le champ \texttt{comm} a été renommé par \texttt{prctl}. \texttt{pgrep} et \texttt{pidof} le ratent.
+
+La méthode suit le protocole retenu pour ce banc. L'environnement est Firecracker et KVM, comme le cadre GOODKIT. Un rootkit agit toujours en modifiant l'état du noyau cible : ici, le filtre \texttt{getdents} sur \texttt{/proc}, pas un unlink de la liste des \texttt{task\_struct}. On relève l'élément (présence du pid dans \texttt{/proc}) à l'état initial, on le compare après \texttt{kill -59}, et seulement une fois la modification constatée on parcourt la liste des modules pour attribuer le changement au LKM \texttt{singularity}. Le pid 399 de la campagne de référence est cet élément.
+
+\chapter{Mise en œuvre}
+\label{chap:integration}
+
+Ce chapitre décrit ce qui a été nécessaire pour obtenir le résultat, sans en faire un journal de dates. La figure~\ref{fig:diag-int} résume la chaîne, produite par \path{scripts/figures_rapport.py}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{diag_integration.png}
+\caption{Intégration du cas d'usage : payload, guest, \texttt{/app} observeur, IOCTL~21, walker STEP1 puis STEP2. Diagramme généré par script Python.}
+\label{fig:diag-int}
+\end{figure}
+
+\section{Fichiers de l'intégration}
+
+Le cas d'usage n'est pas un binaire isolé. Il traverse l'UAPI, le transporteur, l'espace utilisateur observeur, le guest et la campagne.
+
+\begin{table}[t]
+\centering
+\caption{Fichiers ajoutés ou adaptés pour Singularity dans GOODKIT.}
+\label{tab:fichiers}
+\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Fichier} & \textbf{Rôle} \\
+\midrule
+\path{usecase/singularity/} & Payload LKM (hooks \texttt{getdents}, \texttt{kill}, \texttt{list\_del}) \\
+\path{images_builder/guest-bloated/init.sh} & \texttt{insmod}, marqueur, \texttt{kill -59} \\
+\path{images_builder/observer/init.sh} & \texttt{sleep 4} puis \texttt{/app} \\
+\path{ioctl_injector/} & Binaire \texttt{/app}, identifiant userland 16 \\
+\path{virtio_observer_transporter.h} & IOCTL nr~21, \texttt{observer\_use\_case\_args} \\
+\path{virtio_observer_transporter.c} & \texttt{copy\_from\_user}, appel du walker \\
+\path{use_case_singularity.c} & STEP1 (processus) puis STEP2 (modules) \\
+\path{cfg_singularity.yml} & Deux microVM, noyau 6.18, rootfs \\
+\path{scripts/run_singularity_campaign.sh} & Lancement Firecracker, traces \\
+\path{scripts/figures_rapport.py} & Diagrammes à partir des consoles \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Interface, identifiants et walker}
+
+Le squelette IOCTL, le transporteur \texttt{virtio\_observer} et la fonction observeur existaient comme ancrage dans GOODKIT. Le cas Singularity s'y branche en deux numéros distincts, qu'il ne faut pas confondre. Côté noyau, \path{OBSERVER_UC_IOCTL_ROOTKIT_SINGULARITY} est l'IOCTL de numéro~21, qui prend une \texttt{struct observer\_use\_case\_args} (\texttt{use\_case\_id}, \texttt{mode}, \texttt{target\_pid}, \texttt{flags}). Côté \texttt{/app}, le nom \path{USE_CASE_ROOTKIT_SINGULARITY} vaut 16 : c'est l'identifiant userland passé en argv, pas le numéro d'IOCTL. La ligne observeur \path{/app USE_CASE_ROOTKIT_SINGULARITY 0 1} signifie donc pid cible 0 (heuristique) et mode 1.
+
+Les modes du walker sont : 0, échantillon de processus ; 1, heuristiques plus marqueur \texttt{sg\_marker}, puis attribution ; 2, recherche d'un pid précis. La campagne utilise le mode 1.
+
+Le walker résout \texttt{init\_task}, \texttt{tasklist\_lock} et les symboles associés, prend le verrou par \texttt{obs\_qrspin\_lock}, parcourt \path{for_each_process_in_target}, journalise \texttt{HIDDEN\_MARKER\_FOUND} si \texttt{comm} vaut \texttt{sg\_marker}, relâche le verrou, puis seulement si le marqueur est là appelle \path{scan_modules_for_singularity}. Sans ce walker, aucune cross-view n'est possible.
+
+\section{Payload et stabilité du guest}
+
+Le LKM Singularity a été vendorisé sous \path{usecase/singularity/}, compilé contre linux-6.18, et chargé par \path{init.sh} avec le marqueur \texttt{sg\_marker}. Le hide du pid passe par le hook \texttt{kill} : le signal 59 ajoute le pid à la liste cachée et le filtre \texttt{getdents} le retire de \texttt{/proc}. L'auto-masquage du module est un travail différé de 5000~ms (\path{MODULE_HIDE_DELAY_MS} dans \path{hide_module.c}). D'où le \texttt{sleep 4} de l'observeur : l'IOCTL doit intervenir avant \texttt{list\_del}.
+
+Deux correctifs du noyau custom ont été indispensables. L'allocation de la table de symboles échouait (\texttt{ENOMEM}, ordre 11 alors que \texttt{MAX\_PAGE\_ORDER} vaut 10) : les tables passent en BSS. Les hooks provoquaient un \texttt{BUG} \texttt{HARDENED\_USERCOPY} : copies via \texttt{kmalloc}. Sans ces deux correctifs, \texttt{insmod} panique et l'observeur n'a rien à lire.
+
+Le protocole \texttt{kill -59} fixe le contrat : état initial du pid dans \texttt{/proc}, modification par hide, puis walk VMI de \texttt{task\_struct} et, si l'écart est là, walk de la liste des modules.
+
+\section{Export des symboles et campagne}
+
+Le C du module compilait. L'échec était au \texttt{modpost} : \path{Module.symvers} trop pauvre (environ 131 symboles) à cause de \path{CONFIG_TRIM_UNUSED_KSYMS} sur le noyau Firecracker minimal. Les symboles étaient dans \path{System.map}, plus dans la ksymtab. Désactiver ce trim et activer \path{CONFIG_MODVERSIONS} donne environ 8928 symboles et un \path{singularity.ko} de 279~Ko, vermagic \path{6.18.0 SMP preempt mod_unload modversions}.
+
+Deux pièges d'environnement ont ensuite masqué un LKM pourtant correct : RAM hôte saturée (1024~+~2048~MiB), et \texttt{timeout} depuis un TTY (SIGTTIN, console figée à environ 448 octets). Le script utilise désormais \texttt{timeout --foreground} et un stdin fermé. La campagne de référence est celle qui produit 18\,246 octets côté cible, \texttt{insmod}, le hide, \texttt{guest ready}, puis \texttt{HIDDEN\_MARKER\_FOUND} côté observeur.
+
+\chapter{Protocole expérimental}
+\label{chap:protocole}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  >=Latex,
+  box/.style={
+    draw=navy, rounded corners=3pt, align=center,
+    inner sep=8pt, fill=boxfill, minimum height=0.95cm
+  },
+  vm/.style={
+    draw=navy, rounded corners=3pt, align=center,
+    inner sep=8pt, fill=white, minimum width=5.35cm, minimum height=2.25cm
+  }
+]
+\node[box] (cfg) {\texttt{cfg\_singularity.yml}};
+\node[box, below=0.55cm of cfg] (sh) {\texttt{run\_singularity\_campaign.sh}};
+
+\node[vm, below=2.45cm of sh, xshift=-3.15cm, fill=badred!6] (tgt) {%
+  \textbf{Cible}\\[3pt]
+  linux-6.18 + \texttt{guest-bloated}\\
+  \texttt{insmod} / hide / \texttt{ps}};
+\node[vm, below=2.45cm of sh, xshift=3.15cm, fill=okgreen!6] (obs) {%
+  \textbf{Observeur}\\[3pt]
+  linux-6.18 + \texttt{observer}\\
+  \texttt{/app} IOCTL 21};
+
+\begin{scope}[on background layer]
+  \node[
+    draw=navy, dashed, thick, rounded corners=6pt,
+    inner xsep=16pt, inner ysep=22pt,
+    fit=(tgt)(obs)
+  ] (vmm) {};
+\end{scope}
+\node[font=\small\bfseries, navy, anchor=north] at ([yshift=-0.12cm]vmm.south) {Firecracker : un seul processus VMM};
+
+\draw[->, thick] (cfg) -- (sh);
+\draw[->, thick] (sh.south) -- ++(0,-0.35) -| (tgt.north);
+\draw[->, thick] (sh.south) -- ++(0,-0.35) -| (obs.north);
+\draw[<->, thick] (tgt) -- node[above, font=\scriptsize] {membrane (RAM cible)} (obs);
+\end{tikzpicture}
+\caption{Chaîne expérimentale. Firecracker héberge les deux microVM. L'observeur mappe la RAM cible puis déclenche l'IOCTL 21.}
+\label{fig:chaine}
+\end{figure}
+
+La cible exécute \path{init.sh} sur Firecracker et KVM. Après \texttt{insmod}, elle pose l'état initial (pid dans \texttt{/proc}), déclenche la modification (\texttt{kill -59}), puis journalise l'état après (pid absent de \texttt{/proc}). L'observeur attend quatre secondes (avant le \texttt{list\_del} du module) et lance \path{/app USE_CASE_ROOTKIT_SINGULARITY 0 1}. Le walker ne parcourt la liste des modules que si le marqueur est encore dans \texttt{task\_struct} : d'abord la comparaison d'état, ensuite l'attribution.
+
+Le chemin de sortie doit être absolu. L'option \texttt{--no-api} ne doit pas être utilisée. Le lancement se fait hors TTY interactif, ou avec \texttt{--foreground}.
+
+Un run mort s'arrête à \texttt{Parsed VM resources}. Un run vivant enchaîne état initial, modification, \texttt{guest ready}, puis côté observeur \texttt{STEP1} (pid encore dans \texttt{task\_struct}), \texttt{STEP2} (\texttt{DETECTED module name=singularity}) et \texttt{cross-view}. Dossier : \path{documents/rapports/campagne_2026-08-24_live/}.
+
+\chapter{Résultats}
+\label{chap:resultats}
+
+Les traces de ce chapitre viennent de la campagne de référence. Elles ne sont pas inventées. Chaque figure est suivie de ce qu'elle prouve, et de ce qu'elle ne prouve pas. Les diagrammes sont produits par \path{scripts/figures_rapport.py} à partir des consoles, pas à la main.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{diag_timeline.png}
+\caption{Chronologie de la campagne. La fenêtre utile pour \texttt{STEP2} se ferme vers cinq secondes (\texttt{list\_del}).}
+\label{fig:diag-time}
+\end{figure}
+
+La figure~\ref{fig:diag-time} oriente la lecture des captures : boot, \texttt{insmod}, état initial, hide, attente observeur, \texttt{STEP1}, \texttt{STEP2}.
+
+\section{La cible démarre et accepte le module}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{cap_boot.png}
+\caption{Capture du boot Firecracker et KVM. Cible 1~GiB en 64~ms, observeur 2~GiB en 78~ms.}
+\label{fig:res-boot}
+\end{figure}
+
+La figure~\ref{fig:res-boot} établit que la colocation du papier est bien celle du banc : politique \path{ObserverAfterTarget}, deux régions mémoire, noyau linux-6.18 invité KVM. Sans ce boot, le reste de la campagne n'a pas lieu.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{diag_boot.png}
+\caption{Temps de construction des deux microVM, extraits des consoles (64,3~ms et 77,7~ms).}
+\label{fig:diag-boot}
+\end{figure}
+
+La figure~\ref{fig:diag-boot} quantifie le même boot : les deux VM naissent dans le même processus Firecracker, l'observeur un peu plus lent car sa région fait 2~GiB.
+
+\clearpage
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{cap_insmod.png}
+\caption{Capture du chargement : \texttt{insmod /singularity.ko} et taint du noyau.}
+\label{fig:res-insmod}
+\end{figure}
+
+La figure~\ref{fig:res-insmod} est le premier résultat technique. Le module hors arbre se charge sur linux-6.18. Le taint et l'absence de signature sont le comportement attendu, pas un échec. Interprétation : le blocage n'était pas une incompatibilité C avec 6.18, c'était l'export des symboles (\path{TRIM_UNUSED_KSYMS}). Une fois la ksymtab complète, le payload est un LKM comme les rootkits du papier.
+
+\section{État initial, puis modification du noyau}
+
+\clearpage
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{cap_ps_avant.png}
+\caption{État initial : pid 399 présent dans \texttt{/proc} (\texttt{MARKER\_PID}, \texttt{MARKER\_COMM\_BEFORE}).}
+\label{fig:res-avant}
+\end{figure}
+
+La figure~\ref{fig:res-avant} est la référence avant modification.
+
+\clearpage
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{cap_ps_apres.png}
+\caption{Modification : après \texttt{kill -59}, le même pid a disparu de \texttt{/proc}.}
+\label{fig:res-hide}
+\end{figure}
+
+La figure~\ref{fig:res-hide} est l'élément modifié comparé à l'état initial. \texttt{/proc} a changé. La liste interne des \texttt{task\_struct} n'a pas été unlinkée : c'est ce que \texttt{STEP1} confirme ensuite.
+
+\section{Comparaison VMI, puis attribution par la liste des modules}
+
+\clearpage
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{cap_observer.png}
+\caption{\texttt{STEP1} : pid 399 encore dans \texttt{task\_struct}. \texttt{STEP2} : walk \texttt{modules} nomme \texttt{singularity}.}
+\label{fig:res-vmi}
+\end{figure}
+
+La figure~\ref{fig:res-vmi} enchaîne les deux journaux GOODKIT.
+
+\texttt{STEP1}, comparaison. \texttt{HIDDEN\_MARKER\_FOUND pid=399} puis \texttt{STEP1 kernel-state: pid=399 comm=sg\_marker still in task\_struct}. Le même pid que l'état initial est toujours dans la liste noyau, alors que \texttt{/proc} le déclare absent. L'observeur compte 52 processus. L'état interne (liste des tâches) correspond à l'état initial. L'état modifié est la vue \texttt{getdents}.
+
+\texttt{STEP2}, attribution. Une fois \texttt{STEP1} constaté, le walker parcourt la liste des modules, émet \texttt{DETECTED module name=singularity}, puis \texttt{STEP2 attribution: module list walk names the LKM responsible}. Cette étape n'est lancée que si \texttt{STEP1} a réussi. Si l'on attendait au-delà d'environ cinq secondes, \texttt{list\_del} ferait échouer \texttt{STEP2} sans annuler \texttt{STEP1} : le pid resterait dans \texttt{task\_struct}.
+
+La ligne \texttt{cross-view} relie les figures~\ref{fig:res-hide} et~\ref{fig:res-vmi} : même entité, deux instants et deux vues.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{diag_step12.png}
+\caption{Enchaînement de la méthode : élément, modification, \texttt{STEP1}, \texttt{STEP2}. Campagne : 52 processus VMI, les deux étapes réussies.}
+\label{fig:diag-step}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{diag_crossview.png}
+\caption{Cross-view du pid~399. Après hide, \texttt{/proc} ne montre plus le pid ; \texttt{task\_struct} et la liste des modules le montrent encore à 4~s.}
+\label{fig:diag-xv}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Synthèse du protocole expérimental (Firecracker et KVM).}
+\label{tab:synthese}
+\small
+\begin{tabular}{p{3.4cm}p{5.4cm}p{5.0cm}}
+\toprule
+\textbf{Étape} & \textbf{Constat} & \textbf{Rôle GOODKIT} \\
+\midrule
+État initial
+  & pid 399 présent dans \texttt{/proc}
+  & référence avant hide \\
+Modification
+  & pid 399 absent de \texttt{/proc}
+  & élément noyau altéré (\texttt{getdents}) \\
+Comparaison
+  & pid 399 encore dans \texttt{task\_struct}
+  & \texttt{STEP1} : liste interne inchangée \\
+Attribution
+  & module \texttt{singularity} dans la liste
+  & \texttt{STEP2} : walk \texttt{modules} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Fichiers modifiés}
-\begin{table}[H]
+Ce tableau ne dit pas que GOODKIT détecte tous les hooks de Singularity. Il dit que, sur Firecracker et KVM, le protocole s'applique : élément modifié identifié, comparé à l'état initial, puis module responsable nommé.
+
+\begin{figure}[t]
 \centering
-\small
-\begin{tabular}{llp{5cm}}
-\toprule
-\textbf{Espace} & \textbf{Fichier impacté} & \textbf{Nature de la modification} \\
-\midrule
-\textbf{Noyau} & \texttt{linux-6.18/drivers/virtio/Makefile} & Intégration du nouvel objet au build. \\
-               & \texttt{virtio\_observer\_transporter.c} & Ajout du cas \texttt{case} dans le dispatcher. \\
-               & \texttt{virtio\_observer\_transporter.h} & Enregistrement de la macro IOCTL. \\
-\midrule
-\textbf{Utilisateur} & \texttt{ioctl\_injector/include/linux\_platform/obs\_ioctl.h} & Alignement des définitions IOCTL. \\
-                     & \texttt{ioctl\_injector/src/linux\_platform/run\_use\_cases.c} & Routage de l'appel applicatif. \\
-                     & \texttt{ioctl\_injector/main.c} & Exposition de l'argument en CLI. \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics[width=0.92\textwidth]{diag_surfaces.png}
+\caption{Portée actuelle du walker. Seuls le processus marqueur et le module avant \texttt{list\_del} sont détectés. Fichiers, socket 8081, eBPF, \texttt{dmesg} et LKRG restent hors périmètre.}
+\label{fig:diag-surf}
+\end{figure}
 
-\section{Points d’Attention du Code Source}
+La figure~\ref{fig:diag-surf} visualise le tableau~\ref{tab:surfaces} : ce que le cas d'usage prouve, et ce qu'il ne prouve pas.
 
-Le point d'ancrage fondamental repose sur la création de l'identifiant de commande IOCTL, configuré avec le type d'accès, le numéro de séquence et la structure de passage de paramètres :
-\begin{lstlisting}[caption={Définition de l’IOCTL Singularity}]
-#define OBSERVER_UC_IOCTL_ROOTKIT_SINGULARITY _IOW('s', 0x10, struct observer_use_case_args)
-\end{lstlisting}
+\chapter{Discussion et limites}
+\label{chap:discussion}
 
-Dans l'espace utilisateur, le routage s'effectue via l'appel à la fonction d'injection dédiée :
-\begin{lstlisting}[caption={Appel de la fonction userland pour le use case Singularity}]
-run_use_case_monitoring_singularity();
-\end{lstlisting}
+Le résultat suit le protocole retenu : banc Firecracker et KVM, comparaison d'un élément d'état noyau à l'état initial, puis walk de la liste des modules pour nommer le responsable. Il s'appuie aussi sur les correctifs d'intégration (ENOMEM, usercopy, ksymtab, script) sans lesquels le payload ne s'exécute pas sur ce noyau custom.
 
-Côté noyau, l'interception de cet appel déclenche l'exécution de la routine de supervision, dont le prototype a été validé :
-\begin{lstlisting}[caption={Squelette de la fonction noyau du cas d'usage}]
-int run_use_case_monitoring_singularity(void)
-{
-    /* Squelette fonctionnel Singularity */
-    return 0;
-}
-\end{lstlisting}
+Il n'autorise pas à conclure à une détection fichiers, réseau, eBPF ou LKRG. Après \texttt{list\_del}, le module sort de la vue VMI actuelle. Le reset de \texttt{dmesg} efface les \texttt{printk} dans le guest. Le walker est une lecture ponctuelle de la liste, avec prise de \texttt{tasklist\_lock} via \texttt{obs\_qrspin\_lock}. Deux microVM (1~GiB et 2~GiB) saturent un hôte déjà en swap.
 
-\subsection{Précisions techniques demandées}
-Les remarques proposées ont été intégrées ci‑dessous pour expliciter les choix et la portée technique.
+La suite naturelle, toujours dans GOODKIT, est d'élargir les observables (modules après unlink, sockets, maps eBPF) et d'attacher un stream GKPROBE dont les traces seraient ensuite traitées en Python, comme le papier le fait déjà pour l'I/O disque.
 
-\subsubsection*{A — Nature exacte du cas d'usage}
-La première fonctionnalité que nous visons à intégrer et observer est le masquage de processus côté noyau (``process hiding''). Concrètement, le comportement exploré consiste à altérer la restitution des listes de processus fournies via \texttt{/proc} et les parcours de \texttt{task_struct} afin d'étudier les effets sur l'observabilité depuis l'hyperviseur. Les sous‑systèmes ciblés sont : gestion des tâches (scheduler/task_struct), VFS/procfs, et les points d'interface qui produisent les vues utilisateur des processus.
+\chapter{Conclusion}
+\label{chap:conclusion}
 
-\subsubsection*{B — Justification du choix de l'opcode IOCTL}
-L'opcode est défini avec la direction \verb|_IOW| parce que l'invocateur (l'outil \texttt{ioctl_injector}) envoie des paramètres au noyau pour initier et configurer le use case (mode, cible PID, flags). Dans GoodKit, \texttt{struct observer_use_case_args} est une structure générique du transporteur qui contient au minimum : un identifiant de use case, des flags de comportement et un champ payload optionnel. Pour \texttt{Singularity} nous prévoyons l'usage possible d'un champ \texttt{target_pid} et d'un champ \texttt{mode} (analyse vs activation), conservant ainsi la compatibilité inter‑use case.
+Ce travail a rendu opérationnel, dans GOODKIT, un cas d'usage rootkit fondé sur Singularity. L'observeur colocalisé voit un processus que \texttt{ps} ne montre plus. Ce geste est celui du papier \emph{Inside Out} : isoler l'observeur, lui donner les symboles et le layout, le laisser lire ce que \texttt{/proc} ne dit plus. Singularity a servi de preuve sur linux-6.18, pas de catalogue de hooks.
 
-\subsubsection*{C — Impact sur le transporteur Virtio}
-Le déclenchement du use case au sein de la VM génère des artefacts (logs, snapshots de structures, événements) qui sont ensuite restitués vers l'observateur via le canal \texttt{virtio_observer}. Deux modèles d'échange sont envisagés : push (le noyau pousse immédiatement des messages Virtio) et pull (l'observateur interroge périodiquement l'agent noyau). L'intégration doit garantir la sérialisation compatible avec les queues Virtio existantes et limiter l'empreinte temporelle afin de ne pas biaiser les mesures.
+Le dépôt de ce travail est \url{https://github.com/BalaAndegue/goodkit-singularity}.
 
-\noindent En synthèse, ces précisions sont pertinentes et réalisables dans la version actuelle du dépôt ; elles ont été ajoutées au rapport pour rendre explicites les raisons techniques et le périmètre des évolutions futures.
+\clearpage
+\begin{thebibliography}{99}
 
-\section{Résultats de Compilation et Artefacts}
+\bibitem{teguia2026}
+Dufy Teguia, Louis Duval, Teo Pisenti, Kahina Lazri, Daniel Hagimont, Thomas Pasquier, Renaud Lachaize, and Alain Tchana.
+\emph{Inside Out: A Paradigm Shift In Live VM Introspection}.
+Univ.\ Grenoble Alpes, Orange Research, IRIT, University of British Columbia, 2026.
 
-La validation de la chaîne de compilation croisée a été exécutée sans avertissement (\textit{warning}) sur le workspace du BÉTALAB. Les artefacts clés générés sont :
-\begin{itemize}[leftmargin=*,itemsep=0.2em]
-    \item \textbf{Objet noyau} : \texttt{linux-6.18/drivers/virtio/virtio\_observer/use\_case\_singularity.o}
-    \item \textbf{Binaire utilisateur} : \texttt{ioctl\_injector/bin/app}
-    \item \textbf{Image noyau globale} : \texttt{linux-6.18/vmlinux}
-\end{itemize}
-Cette étape valide la conformité syntaxique et l'interopérabilité des types définis dans les interfaces.
+\bibitem{garfinkel2003}
+T.~Garfinkel and M.~Rosenblum,
+\emph{A Virtual Machine Introspection Based Architecture for Intrusion Detection},
+NDSS, 2003.
 
-\section{Plan d’Action et Prochaines Étapes}
-Le planning pour le passage à la validation dynamique est structuré selon les axes suivants :
-\begin{enumerate}[leftmargin=*,itemsep=0.2em]
-    \item \textbf{Codage de la logique interne} : Implémenter les mécanismes d'interception spécifiques inspirés du PoC dans \texttt{use\_case\_singularity.c}.
-    \item \textbf{Déploiement dynamique} : Charger l'image noyau \texttt{vmlinux} modifiée dans l'environnement de test QEMU/KVM géré par GoodKit.
-    \item \textbf{Vérification des canaux} : Monitorer les messages du noyau via \texttt{dmesg} lors du déclenchement par le binaire \texttt{app}.
-    \item \textbf{Rapport final} : Collecter et synthétiser les métriques d'analyse de comportement du rootkit.
-\end{enumerate}
+\bibitem{payne2007}
+B.~D. Payne, M.~Carbone, M.~Sharif, and W.~Lee,
+\emph{Lares: An Architecture for Secure Active Monitoring Using Virtualization},
+IEEE Symposium on Security and Privacy, 2008.
 
-\section{Conclusion}
-Les fondations architecturales pour l'intégration du cas d'usage \texttt{Singularity} dans GoodKit sont désormais finalisées et validées par la chaîne de build. Le travail au sein du BÉTALAB se focalise dès lors sur le développement des routines de détection active et la conduite des campagnes de tests sous la direction du Professeur Alain Tchana.
+\bibitem{bauman2015}
+E.~Bauman, G.~Ayoade, and Z.~Lin,
+\emph{A Survey on Hypervisor-Based Monitoring: Approaches, Applications, and Evolutions},
+ACM Computing Surveys, 2015.
 
-\section*{Annexes}
-\begin{itemize}[leftmargin=*,itemsep=0.2em]
-    \item Spécifications techniques du Rootkit : \cite{singularity-poc}
-    \item Socle de distribution GoodKit : \cite{goodkit-distribution}
-\end{itemize}
+\bibitem{fu2013}
+Y.~Fu and Z.~Lin,
+\emph{EXTERIOR: Using a Dual-VM Based External Shell for Guest-OS Introspection, Configuration, and Recovery},
+VEE, 2013.
 
-\begin{thebibliography}{9}
+\bibitem{hofmann2011}
+O.~S. Hofmann, A.~M. Dunn, S.~Kim, I.~Roy, and E.~Witchel,
+\emph{Ensuring Operating System Kernel Integrity with OSck},
+ASPLOS, 2011.
+
+\bibitem{asrigo2006}
+K.~Asrigo, L.~Litty, and D.~Lie,
+\emph{Using VMM-Based Sensors to Monitor Hidden Processes},
+VEE, 2006.
+
+\bibitem{agache2020}
+A.~Agache, M.~Brooker, A.~Iordache, A.~Liguori, R.~Neugebauer, P.~Piwonka, and D.-M. Popa,
+\emph{Firecracker: Lightweight Virtualization for Serverless Applications},
+NSDI, 2020.
+
+\bibitem{thalheim2022}
+J.~Thalheim, P.~Bhatotia, et al.,
+\emph{vmsh: Hypervisor-agnostic guest introspection for VMs},
+2022.
+
 \bibitem{singularity-poc}
-MatheuZSecurity, \textit{Singularity — PoC of stealthy Linux kernel rootkit}, GitHub, 2026. \\
-\url{https://github.com/MatheuZSecurity/Singularity}
+MatheuZSecurity,
+\emph{Singularity}, Linux kernel rootkit,
+\url{https://github.com/MatheuZSecurity/Singularity}.
 
-\bibitem{goodkit-distribution}
-Professeur Alain Tchana, \textit{GoodKit : Distribution sécurisée et transporteurs virtio associés}, BÉTALAB, 2026. \\
-\url{https://filesender.renater.fr/?s=download&token=82f8a42d-f83f-4453-87ad-dc988da1efa5}
+\bibitem{andegue2026}
+Bala Andegue,
+\emph{goodkit-singularity}, intégration du cas d'usage Singularity,
+\url{https://github.com/BalaAndegue/goodkit-singularity}.
+
 \end{thebibliography}
+
+\appendix
+\chapter{Captures complémentaires}
+\label{chap:annexe}
+
+Les figures~\ref{fig:res-boot} à~\ref{fig:res-vmi} sont des extraits des consoles de la campagne du 24~août~2026 (pid~399). Les diagrammes \path{diag_*.png} se régénèrent par :
+
+\begin{lstlisting}[language=bash,caption={Génération des diagrammes du rapport.}]
+python3 scripts/figures_rapport.py \
+  --campagne documents/rapports/campagne_2026-08-24_live
+\end{lstlisting}
+
+Sources texte :
+\begin{itemize}[leftmargin=*]
+  \item \path{documents/rapports/campagne_2026-08-24_live/console_target.out}
+  \item \path{documents/rapports/campagne_2026-08-24_live/observer_console.txt}
+\end{itemize}
+
+Un run mort s'arrête à \texttt{Parsed VM resources} (environ 448 octets). Un run vivant côté cible pèse 18\,246 octets.
 
 \end{document}

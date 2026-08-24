@@ -1,3 +1,26 @@
+# goodkit-singularity
+
+Intégration du rootkit LKM Singularity comme cas d'usage VMI dans GOODKIT (Firecracker / KVM).
+
+| | |
+|---|---|
+| Laboratoire | BetaLab |
+| Auteur | Bala Andegue |
+| Encadrement académique | Pr. Alain Tchana |
+| Encadrement laboratoire | Dr Bessala Bessala Parfait Célestin |
+| Rapport | [rapport_singularity.pdf](rapport_singularity.pdf) |
+
+**Sujets :** `vmi` · `kvm` · `firecracker` · `linux` · `lkm` · `rootkit` · `kernel` · `introspection` · `goodkit` · `singularity` · `ftrace` · `procfs` · `sysfs` · `forensics` · `virtualization` · `security` · `microvm`
+
+L'observeur GOODKIT, colocalisé avec la cible dans le même processus Firecracker, compare l'état noyau (liste des `task_struct`) à la vue in-guest (`/proc`) après hide, puis parcourt la liste des modules pour nommer `singularity`.
+
+```bash
+TIMEOUT=90 ./scripts/run_singularity_campaign.sh /tmp/campagne_live
+python3 scripts/figures_rapport.py --campagne /tmp/campagne_live
+```
+
+---
+
 # GOODKIT presentation
 
 Goodkit is the name of the framework that we are building. That framework is used in order to build observers as side VMs that colocates in the same VMM as the target it introspects.
