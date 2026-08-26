@@ -1,0 +1,9 @@
+{
+  "protocol": "A",
+  "created_at": "2026-08-25T16:58:45",
+  "parameters": {
+    "N": "30",
+    "profile": "control",
+    "observer_sleep": "4"
+  }
+}

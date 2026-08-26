@@ -19,26 +19,42 @@ ip link set dev lo up
 export TERM=xterm
 export PATH=/sbin:/usr/sbin:/bin:/usr/bin
 
-# Avant insmod : Singularity filtre ensuite les chemins "singularity*"
+# Profils protocole (cmdline Firecracker) :
+#   singularity — insmod + kill-59 (défaut)
+#   control     — sans singularity.ko, sans campagne hide (protocole A)
+#   load        — singularity + charge CPU légère (protocole E)
+CAMPAIGN_PROFILE=singularity
+for _arg in $(cat /proc/cmdline); do
+	case "$_arg" in
+	CAMPAIGN_PROFILE=*) CAMPAIGN_PROFILE="${_arg#CAMPAIGN_PROFILE=}" ;;
+	esac
+done
+echo "CAMPAIGN_PROFILE=$CAMPAIGN_PROFILE"
+
 HAVE_SG=0
 [ -f /singularity.ko ] && HAVE_SG=1
 
 for ko in /adore-ng.ko /diamorphine.ko /spy.ko /sutekh.ko /cred-load.ko /singularity.ko; do
+	if [ "$CAMPAIGN_PROFILE" = "control" ] && [ "$ko" = "/singularity.ko" ]; then
+		echo "skip $ko (control profile)"
+		continue
+	fi
 	if [ -f "$ko" ]; then
+		echo "GUEST_TIMING insmod_start=$(date +%s.%N) ko=$ko"
 		echo "insmod $ko"
 		insmod "$ko" || echo "failed: $ko"
+		echo "GUEST_TIMING insmod_end=$(date +%s.%N) ko=$ko"
 	fi
 done
 
-#
-# Campagne kill -59 :
-# 1) processus vivant avec comm=sg_marker
-#    Pas d'exec apres rename : exec reecrit comm (basename).
-#    Pas de write /proc/$pid/comm depuis un autre process (EACCES sans cap).
-#    On renomme le shell puis on boucle sur sleep (enfants busybox OK).
-# 2) kill -59 <pid> => hide dans /proc, reste dans task list VMI
-#
-if [ "$HAVE_SG" = "1" ]; then
+if [ "$CAMPAIGN_PROFILE" = "load" ]; then
+	echo "CAMPAIGN_LOAD=cpu_spinners"
+	for _i in 1 2; do
+		( while true; do :; done ) &
+	done
+fi
+
+if [ "$CAMPAIGN_PROFILE" != "control" ] && [ "$HAVE_SG" = "1" ]; then
 	echo "CAMPAIGN_KILL59=start"
 	(
 		printf 'sg_marker' > /proc/self/comm 2>/dev/null || true

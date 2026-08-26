@@ -1,0 +1,55 @@
+# Config Firecracker — use case Singularity
+#
+# Guest guest-bloated charge singularity.ko.
+# Observer lance USE_CASE_ROOTKIT_SINGULARITY en mode heuristique (pid=0, mode=1).
+#
+# Build images (sans Docker) :
+#   ./scripts/build_rootfs_nodocker.sh
+#
+# Lancer (IMPORTANT : ne pas utiliser --no-api, stub vide dans ce fork) :
+#   ./scripts/run_singularity_campaign.sh
+# ou manuellement depuis firecracker-main/ :
+#   ./target/release/firecracker --api-sock /tmp/fc.sock --no-seccomp \
+#     --config-file ../cfg_singularity.yml
+#
+# Consoles :
+#   cible     -> stdout
+#   observer  -> fichier firecracker-main/Observer_n°0
+
+_defs:
+  observer_machine_cfg: &observer_machine_cfg
+    vcpu_count: 1
+    mem_size_mib: 2048
+    access_target_memory: true
+    observer_launch_policy: ObserverAfterTarget
+
+  observer_transporter: &observer_transporter
+    - reserved: 0
+
+boot-source:
+  kernel_image_path: ../linux-6.18/vmlinux
+  boot_args: console=ttyS0 reboot=k panic=1 pci=off init=/init.sh CAMPAIGN_PROFILE=singularity
+
+drives:
+  - drive_id: rootfs
+    path_on_host: ../images_builder/rootfs/guest-bloated.ext4
+    is_root_device: true
+    is_read_only: false
+
+machine-config:
+  vcpu_count: 1
+  mem_size_mib: 1024
+
+observers:
+  - dom0-role: Default
+    drives:
+      - drive_id: rootfs_observer
+        path_on_host: ../images_builder/rootfs/observer.ext4
+        is_root_device: true
+        is_read_only: false
+    boot-source:
+      kernel_image_path: ../linux-6.18/vmlinux
+      boot_args: console=ttyS0 reboot=k panic=1 pci=off init=/init.sh USE_CASE_ROOTKIT_SINGULARITY 0 1 OBSERVER_SLEEP=6
+      # mode 1 = heuristiques + detection marqueur sg_marker (campagne kill -59)
+    machine-config: *observer_machine_cfg
+    observer-transporter: *observer_transporter

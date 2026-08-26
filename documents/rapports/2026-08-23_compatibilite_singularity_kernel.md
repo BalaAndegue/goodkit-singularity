@@ -2,7 +2,7 @@
 
 **Projet :** GoodKit / Singularity integration  
 **Date :** 23 aout 2026  
-**Statut :** hypothese initiale corrigee ; link `modpost` et chargement runtime valides (rejeu terminal Cursor OK)
+**Statut :** hypothese initiale corrigee ; link `modpost` et chargement runtime valides (rejeu terminal integre OK)
 
 ---
 
@@ -186,13 +186,13 @@ Lunch usecase: USE_CASE_ROOTKIT_SINGULARITY 0 1
 
 La detection VMI fonctionne : le PID cache reste visible dans la task list cible. L'observer se termine ensuite par `Kernel panic: Attempted to kill init` quand `/app` rend la main — comportement deja vu sur cette image, sans impact sur le chargement du LKM.
 
-### Rejeu terminal Cursor (soir, config normale)
+### Rejeu terminal integre (soir, config normale)
 
-Les relances depuis le terminal Cursor tombaient a 448 octets (`Parsed VM resources` seulement). Cause : `timeout` placait Firecracker dans un nouveau groupe de processus ; le binaire lisait encore le TTY et recevait SIGTTIN. Les runs hors TTY aboutissaient.
+Les relances depuis le terminal integre de l'IDE tombaient a 448 octets (`Parsed VM resources` seulement). Cause : `timeout` placait Firecracker dans un nouveau groupe de processus ; le binaire lisait encore le TTY et recevait SIGTTIN. Les runs hors TTY aboutissaient.
 
 Correctif dans `scripts/run_singularity_campaign.sh` : `timeout --foreground` et stdin sur `/dev/null`.
 
-Rejeu dans le terminal Cursor, config 1024+2048 MiB :
+Rejeu dans le terminal integre, config 1024+2048 MiB :
 
 ```text
 /tmp/campagne_soir5  (copie : documents/rapports/campagne_2026-08-23_soir5/)

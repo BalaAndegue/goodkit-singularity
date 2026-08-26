@@ -1,0 +1,17 @@
+2026-08-26T00:07:17.710523625 [anonymous-instance:main] Running Firecracker v0.1.0
+2026-08-26T00:07:17.710557340 [anonymous-instance:main] running using the api
+2026-08-26T00:07:17.756809395 [anonymous-instance:-] Artificially kick devices.
+2026-08-26T00:07:17.757044268 [anonymous-instance:-] Successfully built and booted target
+2026-08-26T00:07:17.757909500 [anonymous-instance:-] boot command Cmdline { boot_args: "console=ttyS0 reboot=k panic=1 pci=off init=/init.sh USE_CASE_ROOTKIT_SINGULARITY 0 1 OBSERVER_SLEEP=6 memmap=1024M$0x80000000 virtio_observer_transporter.target_mem_regions=0x40000000$0x80000000$0x0", init_args: "", capacity: 2048 }
+2026-08-26T00:07:17.757954223 [anonymous-instance:-] region: None
+
+2026-08-26T00:07:17.839258962 [anonymous-instance:-] VCPUs started successfully on observer VM.
+2026-08-26T00:07:17.839404962 [anonymous-instance:-] Artificially kick devices.
+2026-08-26T00:07:17.839436015 [anonymous-instance:-] Resuming Observer
+2026-08-26T00:07:17.839562459 [anonymous-instance:-] Successfully started microvm that was configured from one single json
+2026-08-26T00:07:18.067747176 [anonymous-instance:target_fc_vcpus 0] Failed to trigger i8042 kbd interrupt (disabled by guest OS)
+2026-08-26T00:07:18.075723300 [anonymous-instance:target_fc_vcpus 0] Failed to trigger i8042 kbd interrupt (disabled by guest OS)
+2026-08-26T00:07:18.141340400 [anonymous-instance:obs_fc_vcpus 0] Received acknowledge request for unknown feature: 100000000
+2026-08-26T00:07:18.556305330 [anonymous-instance:obs_fc_vcpus 0] Failed to trigger i8042 kbd interrupt (disabled by guest OS)
+2026-08-26T00:07:18.564404151 [anonymous-instance:obs_fc_vcpus 0] Failed to trigger i8042 kbd interrupt (disabled by guest OS)
+2026-08-26T00:07:26.427740646 [anonymous-instance:-] Observer is stopping.

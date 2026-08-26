@@ -15,9 +15,18 @@ Intégration du rootkit LKM Singularity comme cas d'usage VMI dans GOODKIT (Fire
 L'observeur GOODKIT, colocalisé avec la cible dans le même processus Firecracker, compare l'état noyau (liste des `task_struct`) à la vue in-guest (`/proc`) après hide, puis parcourt la liste des modules pour nommer `singularity`.
 
 ```bash
+# Campagne de référence (un run)
 TIMEOUT=90 ./scripts/run_singularity_campaign.sh /tmp/campagne_live
+
+# Évaluation étendue protocoles A–E (tag 2026-08-25_eval)
+./scripts/campagne/run_protocol.sh all
+
+# Figures et stats LaTeX depuis résultats agrégés
+python3 scripts/campagne/gen_report_figures.py --tag 2026-08-25_eval
 python3 scripts/figures_rapport.py --campagne /tmp/campagne_live
 ```
+
+**Release courante :** [v1.1.0](https://github.com/BalaAndegue/goodkit-singularity/releases/tag/v1.1.0) — rapport mis à jour, campagnes A–E, figures d'architecture.
 
 ---
 

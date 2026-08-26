@@ -1,0 +1,338 @@
+[    0.000000] Linux version 6.18.0 (bala@bala-Latitude-5580) (gcc (Ubuntu 12.3.0-1ubuntu1~23.04) 12.3.0, GNU ld (GNU Binutils for Ubuntu) 2.40) #7 SMP PREEMPT_DYNAMIC Mon Aug 24 13:34:05 WAT 2026
+[    0.000000] Command line: console=ttyS0 reboot=k panic=1 pci=off init=/init.sh USE_CASE_ROOTKIT_SINGULARITY 0 1 OBSERVER_SLEEP=4 memmap=1024M$0x80000000 virtio_observer_transporter.target_mem_regions=0x40000000$0x80000000$0x0 root=/dev/vda rw virtio_mmio.device=4K@0xd0000000:5 virtio_mmio.device=4K@0xd0001000:6
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000007fffffff] usable
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] user-defined physical RAM map:
+[    0.000000] user: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] user: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] user: [mem 0x0000000000100000-0x000000007fffffff] usable
+[    0.000000] user: [mem 0x0000000080000000-0x00000000bfffffff] reserved
+[    0.000000] DMI not present or invalid.
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x80000 max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000000] kvm-clock: using sched offset of 56366742 cycles
+[    0.000004] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000016] tsc: Detected 2904.004 MHz processor
+[    0.000116] last_pfn = 0x80000 max_arch_pfn = 0x400000000
+[    0.000142] MTRRs disabled by BIOS
+[    0.000148] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.000184] found SMP MP-table at [mem 0x0009fc00-0x0009fc0f]
+[    0.000204] Using GB pages for direct mapping
+[    0.000315] ACPI: Early table checksum verification disabled
+[    0.000403] ACPI BIOS Error (bug): A valid RSDP was not found (20250807/tbxfroot-222)
+[    0.000409] ACPI: Failed to initialize tables, status=0x5 (AE_NOT_FOUND)
+[    0.000411] Intel MultiProcessor Specification v1.4
+[    0.000416] MPTABLE: OEM ID: FC      
+[    0.000416] MPTABLE: Product ID: 000000000000
+[    0.000417] MPTABLE: APIC at: 0xFEE00000
+[    0.000493] No NUMA configuration found
+[    0.000494] Faking a node at [mem 0x0000000000000000-0x000000007fffffff]
+[    0.000506] NODE_DATA(0) allocated [mem 0x7ffde1c0-0x7fffffff]
+[    0.000656] Zone ranges:
+[    0.000658]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.000660]   DMA32    [mem 0x0000000001000000-0x000000007fffffff]
+[    0.000661]   Normal   empty
+[    0.000664] Movable zone start for each node
+[    0.000667] Early memory node ranges
+[    0.000667]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.000669]   node   0: [mem 0x0000000000100000-0x000000007fffffff]
+[    0.000670] Initmem setup node 0 [mem 0x0000000000001000-0x000000007fffffff]
+[    0.000688] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.000852] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.026616] Intel MultiProcessor Specification v1.4
+[    0.026623] MPTABLE: OEM ID: FC      
+[    0.026625] MPTABLE: Product ID: 000000000000
+[    0.026625] MPTABLE: APIC at: 0xFEE00000
+[    0.026631] Processor #0 (Bootup-CPU)
+[    0.026679] IOAPIC[0]: apic_id 2, version 17, address 0xfec00000, GSI 0-23
+[    0.026683] Processors: 1
+[    0.026685] TSC deadline timer available
+[    0.026694] CPU topo: Max. logical packages:   1
+[    0.026698] CPU topo: Max. logical dies:       1
+[    0.026699] CPU topo: Max. dies per package:   1
+[    0.026707] CPU topo: Max. threads per core:   1
+[    0.026708] CPU topo: Num. cores per package:     1
+[    0.026709] CPU topo: Num. threads per package:   1
+[    0.026710] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.026734] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.026787] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.026791] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.026794] [mem 0xc0000000-0xffffffff] available for PCI devices
+[    0.026798] Booting paravirtualized kernel on KVM
+[    0.026802] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.026818] setup_percpu: NR_CPUS:128 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.029124] percpu: Embedded 53 pages/cpu s177432 r8192 d31464 u2097152
+[    0.029307] Kernel command line: console=ttyS0 reboot=k panic=1 pci=off init=/init.sh USE_CASE_ROOTKIT_SINGULARITY 0 1 OBSERVER_SLEEP=4 memmap=1024M$0x80000000 virtio_observer_transporter.target_mem_regions=0x40000000$0x80000000$0x0 root=/dev/vda rw virtio_mmio.device=4K@0xd0000000:5 virtio_mmio.device=4K@0xd0001000:6
+[    0.029718] Unknown kernel command line parameters "USE_CASE_ROOTKIT_SINGULARITY 0 1 OBSERVER_SLEEP=4", will be passed to user space.
+[    0.029797] random: crng init done
+[    0.029800] printk: log buffer data + meta data: 2097152 + 7340032 = 9437184 bytes
+[    0.032090] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.033558] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.033665] Fallback order for Node 0: 0 
+[    0.033683] Built 1 zonelists, mobility grouping on.  Total pages: 524190
+[    0.033685] Policy zone: DMA32
+[    0.033687] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.040163] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.040193] Kernel/User page tables isolation: enabled
+[    0.050798] ftrace: allocating 38799 entries in 152 pages
+[    0.050805] ftrace: allocated 152 pages with 3 groups
+[    0.051728] Dynamic Preempt: none
+[    0.051786] rcu: Preemptible hierarchical RCU implementation.
+[    0.051788] rcu: 	RCU restricting CPUs from NR_CPUS=128 to nr_cpu_ids=1.
+[    0.051791] 	Trampoline variant of Tasks RCU enabled.
+[    0.051791] 	Rude variant of Tasks RCU enabled.
+[    0.051791] 	Tracing variant of Tasks RCU enabled.
+[    0.051796] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.051796] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.051804] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.051807] RCU Tasks Rude: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.051808] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.053278] NR_IRQS: 4352, nr_irqs: 48, preallocated irqs: 16
+[    0.053494] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.053568] Console: colour dummy device 80x25
+[    0.053612] printk: legacy console [ttyS0] enabled
+[    0.125813] APIC: Switch to symmetric I/O mode setup
+[    0.126526] x2apic enabled
+[    0.127083] APIC: Switched APIC routing to: physical x2apic
+[    0.128589] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x29dc09beef1, max_idle_ns: 440795310252 ns
+[    0.129786] Calibrating delay loop (skipped) preset value.. 5808.00 BogoMIPS (lpj=11616016)
+[    0.131106] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.131986] Last level iTLB entries: 4KB 64, 2MB 8, 4MB 8
+[    0.132710] Last level dTLB entries: 4KB 64, 2MB 32, 4MB 32, 1GB 4
+[    0.133537] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+[    0.133781] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.133781] SRBDS: Unknown: Dependent on hypervisor status
+[    0.133781] Spectre V2 : Mitigation: IBRS
+[    0.133781] RETBleed: Mitigation: IBRS
+[    0.133781] ITS: Mitigation: Aligned branch/return thunks
+[    0.133781] MDS: Mitigation: Clear CPU buffers
+[    0.133781] MMIO Stale Data: Vulnerable: Clear CPU buffers attempted, no microcode
+[    0.133781] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.133781] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.133781] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.133781] active return thunk: its_return_thunk
+[    0.133781] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.133781] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.133781] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.133781] x86/fpu: Supporting XSAVE feature 0x008: 'MPX bounds registers'
+[    0.133781] x86/fpu: Supporting XSAVE feature 0x010: 'MPX CSR'
+[    0.133781] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.133781] x86/fpu: xstate_offset[3]:  832, xstate_sizes[3]:   64
+[    0.133781] x86/fpu: xstate_offset[4]:  896, xstate_sizes[4]:   64
+[    0.133781] x86/fpu: Enabled xstate features 0x1f, context size is 960 bytes, using 'compacted' format.
+[    0.133781] Freeing SMP alternatives memory: 40K
+[    0.133781] pid_max: default: 32768 minimum: 301
+[    0.133781] LSM: initializing lsm=capability,selinux,bpf
+[    0.133781] SELinux:  Initializing.
+[    0.133781] LSM support for eBPF active
+[    0.133781] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.133781] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.133781] smpboot: CPU0: Intel(R) Xeon(R) Processor @ 2.90GHz (family: 0x6, model: 0x9e, stepping: 0x9)
+[    0.133781] Performance Events: unsupported CPU family 6 model 158 no PMU driver, software events only.
+[    0.133781] signal: max sigframe size: 2032
+[    0.133781] rcu: Hierarchical SRCU implementation.
+[    0.133781] rcu: 	Max phase no-delay instances is 1000.
+[    0.137999] smp: Bringing up secondary CPUs ...
+[    0.138513] smp: Brought up 1 node, 1 CPU
+[    0.138913] smpboot: Total of 1 processors activated (5808.00 BogoMIPS)
+[    0.139600] Memory: 2003852K/2096760K available (13581K kernel code, 8425K rwdata, 4888K rodata, 3324K init, 16776K bss, 86012K reserved, 0K cma-reserved)
+[    0.141505] devtmpfs: initialized
+[    0.141848] x86/mm: Memory block size: 128MB
+[    0.143162] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.144173] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    0.144897] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.147544] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.148587] audit: initializing netlink subsys (disabled)
+[    0.149358] thermal_sys: Registered thermal governor 'fair_share'
+[    0.149362] thermal_sys: Registered thermal governor 'step_wise'
+[    0.149796] thermal_sys: Registered thermal governor 'user_space'
+[    0.150663] audit: type=2000 audit(1787676543.522:1): state=initialized audit_enabled=0 res=1
+[    0.152916] cpuidle: using governor ladder
+[    0.153401] cpuidle: using governor menu
+[    0.154166] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.185891] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.187369] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.188411] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.189554] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.194456] ACPI: Interpreter disabled.
+[    0.194862] iommu: Default domain type: Translated
+[    0.195330] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.197853] SCSI subsystem initialized
+[    0.198324] pps_core: LinuxPPS API ver. 1 registered
+[    0.198911] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.199762] PTP clock support registered
+[    0.200625] NetLabel: Initializing
+[    0.200977] NetLabel:  domain hash size = 128
+[    0.201403] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.201823] NetLabel:  unlabeled traffic allowed by default
+[    0.206201] clocksource: Switched to clocksource kvm-clock
+[    0.207146] VFS: Disk quotas dquot_6.6.0
+[    0.207658] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.208926] pnp: PnP ACPI: disabled
+[    0.211011] NET: Registered PF_INET protocol family
+[    0.211655] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.212827] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.213678] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.214410] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.215240] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.216238] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.217036] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.217912] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.219122] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.219955] virtio-mmio: Registering device virtio-mmio.0 at 0xd0000000-0xd0000fff, IRQ 5.
+[    0.221932] virtio-mmio: Registering device virtio-mmio.1 at 0xd0001000-0xd0001fff, IRQ 6.
+[    0.222919] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x29dc09beef1, max_idle_ns: 440795310252 ns
+[    0.224524] clocksource: Switched to clocksource tsc
+[    0.225218] platform rtc_cmos: registered platform RTC device (no PNP device found)
+[    0.226603] Initialise system trusted keyrings
+[    0.227100] Key type blacklist registered
+[    0.227987] workingset: timestamp_bits=36 max_order=19 bucket_order=0
+[    0.228831] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.241521] Key type asymmetric registered
+[    0.241975] Asymmetric key parser 'x509' registered
+[    0.242586] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
+[    0.243506] glob: 64 self-tests passed, 0 failed
+[    0.244426] ##################### Here is the virtual address of the observer's init process in TARGET 0000000037e53a27
+[    0.244436] ##################### Here is the physical address of the observer's init process in TARGET 37808448
+[    0.245486] [VIRTOBS_TRANSPORTER_PROBE] address of vo = 0000000017005809
+[    0.247129] Processing region: size=0x40000000, start_addr=0x80000000, target_region_start=0x0
+[    0.248069] Allocated Target Memory Regions:
+[    0.248565] Target Memory Region: 0
+[    0.248899]   physical region:       [mem 0x80000000-0xc0000000]
+[    0.249466]   Virtual Memory Region: [virt 0xffffc90040000000-0xffffc90080000000]
+[    0.250203]   In Target Region:      [mem 0x0-0x40000000]
+[    0.250710]   Size: 0x40000000
+[    0.251204] ########### vo is not null and the device is 0000000017005809
+[    0.251907] virtio-observer-transporter: device creation done
+[    0.252535] ########### vo is not null and the device is 0000000017005809
+[    0.253292] virtio-observer-transporter: mem device creation done
+[    0.253996] ############ sending symbol table memory request
+[    0.664367] HERE IS THE TOTAL SYMBOL SIZE 5107520 STRING SIZE 2955390 
+[    0.665029] ###########try alloc 2955390 and 5107520 (bss backing 4194304/8388608, max_order=10)
+[    0.667005] ############ symbol table entry allocated
+[    0.678165] Symbol : name (init_mm), addr (0xffffffff82b7d880), size (1424), type(17)
+[    0.679124] Symbol : name (page_offset_base), addr (0xffffffff8222e220), size (8), type(17)
+[    0.679944] Symbol : name (vmalloc_base), addr (0xffffffff8222e218), size (8), type(17)
+[    0.680801] Symbol : name (vmemmap_base), addr (0xffffffff8222e210), size (8), type(17)
+[    0.681629] Symbol : name (qnodes), addr (0xffffffff82f91b80), size (64), type(1)
+[    0.682454] Symbol : name (__per_cpu_offset), addr (0xffffffff82236d00), size (1024), type(17)
+[    0.683368] ############ target_init_mm at ffffc90042b7d880
+[    0.684002] ############ target_per_cpu_offset at ffffc90042236d00
+[    0.684666] ############ target_qnodes at ffffc9007ec2ab80
+[    0.685195] ############ target_vmemmap_base at ffffea0000000000
+[    0.688128] ############ PV spinlock symbols not found (non-PV target?)
+[    0.688832] ############ SEND target memory request done
+[    0.689353] ############ Security sending request
+[    0.689823] Security: white_list ffff88800447ee90 nb of pg alloc 1  
+[    0.690637] Security: White list ffff8880053f8000 STRING SIZE 8192 
+[    0.691432] ############ Security: setup done
+[    0.691955] [MUTUALIZATION] Mutualizer not set, exiting
+[    0.694396] Serial: 8250/16550 driver, 1 ports, IRQ sharing disabled
+[    0.695363] serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.701622] loop: module loaded
+[    0.702150] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.703054] virtio_blk virtio0: [vda] 721920 512-byte logical blocks (370 MB/353 MiB)
+[    0.704472] Loading iSCSI transport class v2.0-870.
+[    0.705293] iscsi: registered transport (tcp)
+[    0.705762] tun: Universal TUN/TAP device driver, 1.6
+[    0.706377] i8042: PNP: No PS/2 controller found.
+[    0.706858] i8042: Probing ports directly.
+[    0.714182] i8042: Failed to disable AUX port, but continuing anyway... Is this a SiS?
+[    0.715140] i8042: If AUX port is really absent please use the 'i8042.noaux' option
+[    0.968585] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.969675] intel_pstate: CPU model not supported
+[    0.970390] hid: raw HID events driver (C) Jiri Kosina
+[    0.971099] debuguer: vmmobs_debug_shared at 0xffffffff83e730d0
+[    0.971913] debuguer: wake up process
+[    0.972519] drop_monitor: Initializing network drop monitor service
+[    0.974593] Initializing XFRM netlink socket
+[    0.975172] NET: Registered PF_INET6 protocol family
+[    0.975798] debuguer: thread listener started
+[    0.976502] Segment Routing with IPv6
+[    0.976880] In-situ OAM (IOAM) with IPv6
+[    0.977296] NET: Registered PF_PACKET protocol family
+[    0.977869] Bridge firewalling registered
+[    0.978411] NET: Registered PF_VSOCK protocol family
+[    0.979083] IPI shorthand broadcast: enabled
+[    0.982088] sched_clock: Marking stable (904004209, 76281567)->(1040997100, -60711324)
+[    0.991853] registered taskstats version 1
+[    0.992412] Loading compiled-in X.509 certificates
+[    0.993916] Loaded X.509 cert 'Build time autogenerated kernel key: 986e45810517eb3947af05ebf1a39921ecb54970'
+[    0.997670] Demotion targets for Node 0: null
+[    0.998234] Key type .fscrypt registered
+[    0.998688] Key type fscrypt-provisioning registered
+[    0.999466] Key type encrypted registered
+[    1.000478] check access for rdinit=/init failed: -2, ignoring
+[    1.476746] input: AT Raw Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+[    1.479786] EXT4-fs (vda): recovery complete
+[    1.480215] EXT4-fs (vda): mounted filesystem 907ce05b-a24d-4ab9-8851-4b45164b7ff1 r/w with ordered data mode. Quota mode: none.
+[    1.481091] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    1.481553] devtmpfs: mounted
+[    1.483302] Freeing unused kernel image (initmem) memory: 3324K
+[    1.483841] Write protecting the kernel read-only data: 20480k
+[    1.484847] Freeing unused kernel image (text/rodata gap) memory: 752K
+[    1.486474] Freeing unused kernel image (rodata/data gap) memory: 1256K
+[    1.486993] Run /init.sh as init process
+Lunch usecase: USE_CASE_ROOTKIT_SINGULARITY 0 1
+OBSERVER_SLEEP=4
+OBSERVER_TIMING sleep_start=1787676544.
+OBSERVER_TIMING sleep_end=1787676548.
+OBSERVER_TIMING app_start=1787676548.
+Running on a Linux environment
+[USERSPACE] send request before (nil)
+[USERSPACE] send request after 0x402e3b
+[USERSPACE] Linux context initialized with memory size : 12288
+Opening target memory device 4
+Getting target memory size
+[    5.504129] ########### ioctl starting on 2148034564d
+[    5.504553] an observer ioctl
+[    5.504554] ############ observer target mem ioctl get size with arg: 140734322529552
+Target memory size is 1073741824
+Target memory size is 1073741824
+Mapping memory with size 1073741824 and fd : 4
+[    5.505399] ####### Here is the size 1073741824
+[    5.508838] #### Successfully mapped region: target_start=0x0, size=0x40000000
+Memory has been mapped successfully at address 0x7f9806582000
+Memory has been locked successfully at address 0x7f9806582000
+Target memory has been initialized successfully
+[USERSPACE] Running use case USE_CASE_ALLOC_PAGES
+[    5.512959] ########### ioctl starting on 1074817045d
+[    5.513407] an observer ioctl
+[    5.513408] ############ Running use case Singularity
+[    5.513687] [Singularity] start monitoring (target_pid=0, mode=1, flags=0x0)
+[    5.519661] [Singularity] total target processes observed: 50
+[    5.520130] [Singularity] suspicious processes: 0, module_hit=0, marker_found=0
+[    5.520697] [Singularity] marker sg_marker NOT found (kill -59 scenario not armed?)
+Memory has been unlocked successfully
+Memory has been unmapped successfully
+OBSERVER_TIMING app_end=1787676548.
+[    5.530638] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000000
+[    5.531386] CPU: 0 UID: 0 PID: 1 Comm: init.sh Not tainted 6.18.0 #7 PREEMPT(none) 
+[    5.532124] Call Trace:
+[    5.532392]  <TASK>
+[    5.532548]  dump_stack_lvl+0x2b/0x80
+[    5.532812]  dump_stack+0x14/0x20
+[    5.533050]  vpanic+0x2bd/0x300
+[    5.533273]  panic+0x5b/0x60
+[    5.533512]  do_exit+0x466/0x490
+[    5.533752]  do_group_exit+0x38/0x90
+[    5.534000]  __x64_sys_exit_group+0x1c/0x20
+[    5.534296]  x64_sys_call+0x1c3d/0x1fe0
+[    5.534637]  do_syscall_64+0x4e/0x160
+[    5.534930]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[    5.535347] RIP: 0033:0x7f7d2a82f993
+[    5.535626] Code: 8b 76 28 48 89 c7 e9 06 27 00 00 64 48 8b 04 25 00 00 00 00 48 8b b0 a8 00 00 00 e9 bf ff ff ff 48 63 ff b8 e7 00 00 00 0f 05 <ba> 3c 00 00 00 48 89 d0 0f 05 eb f9 48 83 ec 38 bf 06 00 00 00 e8
+[    5.536901] RSP: 002b:00007fff46f11328 EFLAGS: 00000206 ORIG_RAX: 00000000000000e7
+[    5.537413] RAX: ffffffffffffffda RBX: 00007f7d2a8938a0 RCX: 00007f7d2a82f993
+[    5.537933] RDX: 00007f7d2a8938a0 RSI: 0000000000000000 RDI: 0000000000000000
+[    5.538412] RBP: 00007fff46f11620 R08: 0000000000000000 R09: 0000000000000000
+[    5.538915] R10: 0000000000000000 R11: 0000000000000206 R12: 00007fff46f11600
+[    5.539491] R13: 00007fff46f11628 R14: 0000000000000000 R15: 00007fff46f115f0
+[    5.539974]  </TASK>
+[    5.540236] Kernel Offset: disabled
+[    5.540638] Rebooting in 1 seconds..

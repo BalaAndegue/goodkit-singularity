@@ -14,7 +14,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 
 NAVY = "#1B2A4A"
 GOLD = "#C9A227"
@@ -169,59 +169,331 @@ def fig_surfaces(out: Path) -> None:
     save(fig, out)
 
 
-def _box(ax, x, y, w, h, text, fc, ec=NAVY):
-    p = FancyBboxPatch(
-        (x, y),
-        w,
-        h,
-        boxstyle="round,pad=0.012,rounding_size=0.04",
-        linewidth=1.1,
-        facecolor=fc,
-        edgecolor=ec,
-    )
+# Palette alignée sur les schémas GOODKIT (papier Inside Out).
+INK = "#111111"
+GUEST_F, GUEST_E = "#F6D5D5", "#C0392B"
+OBS_F, OBS_E = "#D6EAF8", "#2E86C1"
+NEW_F, NEW_E = "#FCF3CF", "#B7950B"
+HELP_F, HELP_E = "#D5F5E3", "#1E8449"
+USER_F, USER_E = "#FADBD8", "#922B21"
+OTHER_F, OTHER_E = "#F5CBA7", "#AF601A"
+PLAIN_F, PLAIN_E = "#FFFFFF", "#111111"
+GREY_F = "#F4F6F7"
+
+
+def _rect(ax, x, y, w, h, *, fc=PLAIN_F, ec=INK, lw=1.05, ls="-", z=2, radius=0.0):
+    if radius:
+        p = FancyBboxPatch(
+            (x, y),
+            w,
+            h,
+            boxstyle=f"round,pad=0.0,rounding_size={radius}",
+            linewidth=lw,
+            linestyle=ls,
+            facecolor=fc,
+            edgecolor=ec,
+            zorder=z,
+        )
+    else:
+        p = Rectangle((x, y), w, h, linewidth=lw, linestyle=ls, facecolor=fc, edgecolor=ec, zorder=z)
     ax.add_patch(p)
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=8.2, color=NAVY)
+    return p
+
+
+def _frame(ax, x, y, w, h, title, *, fc="none", ec=INK, lw=1.2, ls="-", radius=0.04):
+    fill = WHITE if fc == "none" else fc
+    _rect(ax, x, y, w, h, fc=fill, ec=ec, lw=lw, ls=ls, z=1, radius=radius)
+    ax.text(
+        x + 0.10,
+        y + h - 0.07,
+        title,
+        ha="left",
+        va="top",
+        fontsize=8.3,
+        fontweight="bold",
+        color=INK,
+        zorder=4,
+    )
+
+
+def _comp(ax, x, y, w, h, text, *, fc=PLAIN_F, ec=INK, lw=0.95, fs=7.1, weight="normal", ls="-"):
+    _rect(ax, x, y, w, h, fc=fc, ec=ec, lw=lw, ls=ls, z=3)
+    ax.text(
+        x + w / 2,
+        y + h / 2,
+        text,
+        ha="center",
+        va="center",
+        fontsize=fs,
+        color=INK,
+        zorder=4,
+        fontweight=weight,
+        linespacing=1.28,
+    )
+
+
+def _stack(ax, x, y, w, h, text, *, fc=PLAIN_F, ec=INK, n=3):
+    for i in range(n - 1, -1, -1):
+        dx, dy = 0.07 * i, 0.07 * i
+        _rect(ax, x + dx, y + dy, w, h, fc=fc, ec=ec, lw=0.9, z=2 + (n - i))
+    ax.text(x + w / 2, y + h / 2 + 0.05, text, ha="center", va="center", fontsize=7.0, color=INK, zorder=8)
+
+
+def _arrow(ax, x1, y1, x2, y2, *, text=None, text_off=(0.0, 0.12), lw=1.05, style="-|>"):
+    ax.add_patch(
+        FancyArrowPatch(
+            (x1, y1),
+            (x2, y2),
+            arrowstyle=style,
+            mutation_scale=10,
+            lw=lw,
+            color=INK,
+            zorder=5,
+            shrinkA=1,
+            shrinkB=1,
+        )
+    )
+    if text:
+        ax.text((x1 + x2) / 2 + text_off[0], (y1 + y2) / 2 + text_off[1], text, ha="center", va="bottom", fontsize=6.4, color=INK, zorder=6)
+
+
+def _double(ax, x1, y1, x2, y2):
+    """Canal de transport (double trait des schémas GOODKIT)."""
+    ax.plot([x1, x2], [y1 + 0.045, y2 + 0.045], color=INK, lw=1.2, zorder=5, solid_capstyle="butt")
+    ax.plot([x1, x2], [y1 - 0.045, y2 - 0.045], color=INK, lw=1.2, zorder=5, solid_capstyle="butt")
+
+
+def _channel_h(ax, x1, x2, y, label=None):
+    _double(ax, x1, y, x2, y)
+    if label:
+        ax.text((x1 + x2) / 2, y + 0.14, label, ha="center", va="bottom", fontsize=6.5, color=INK, zorder=6)
+
+
+def _bidir(ax, x1, x2, y, label=None):
+    ax.annotate(
+        "",
+        xy=(x2, y),
+        xytext=(x1, y),
+        arrowprops=dict(arrowstyle="<|-|>", color=INK, lw=1.15, mutation_scale=10),
+        zorder=5,
+    )
+    if label:
+        ax.text((x1 + x2) / 2, y + 0.14, label, ha="center", va="bottom", fontsize=6.6, color=INK, zorder=6)
+
+
+def _legend(ax, x, y, items):
+    h = 0.28 + 0.32 * len(items)
+    w = 2.55
+    _rect(ax, x, y, w, h, fc=WHITE, ec=INK, lw=0.9, z=6)
+    yy = y + h - 0.18
+    for fc, ec, lab in items:
+        _rect(ax, x + 0.12, yy - 0.11, 0.28, 0.18, fc=fc, ec=ec, lw=0.8, z=7)
+        ax.text(x + 0.50, yy - 0.02, lab, ha="left", va="center", fontsize=6.6, color=INK, zorder=7)
+        yy -= 0.30
+
+
+def _schema(figsize, xlim, ylim):
+    fig, ax = plt.subplots(figsize=figsize)
+    ax.set_xlim(*xlim)
+    ax.set_ylim(*ylim)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    return fig, ax
+
+
+def _legend_h(ax, x, y, items):
+    xx = x
+    for fc, ec, lab in items:
+        _rect(ax, xx, y, 0.28, 0.18, fc=fc, ec=ec, lw=0.8, z=7)
+        ax.text(xx + 0.36, y + 0.09, lab, ha="left", va="center", fontsize=6.7, color=INK, zorder=7)
+        xx += 2.70
+
+
+def save_schema(fig, path: Path) -> None:
+    fig.savefig(path, facecolor=WHITE, dpi=180, bbox_inches="tight", pad_inches=0.10)
+    plt.close(fig)
+    print("wrote", path)
 
 
 def fig_integration(out: Path) -> None:
-    fig, ax = plt.subplots(figsize=(10.6, 4.5))
-    ax.set_xlim(0, 10.4)
-    ax.set_ylim(0, 4.8)
-    ax.axis("off")
-    ax.set_title("Chaîne d'intégration du cas d'usage dans GOODKIT", loc="left", fontsize=12, pad=4)
+    """Figure 8 — architecture d'intégration, style schémas GOODKIT."""
+    fig, ax = _schema((13.40, 8.70), (0, 13.40), (0, 8.70))
 
-    _box(ax, 0.2, 3.3, 2.35, 1.1, "Payload\nusecase/singularity/\ngetdents, kill -59", FILL)
-    _box(ax, 2.8, 3.3, 2.35, 1.1, "Guest\ninit.sh + .ko\nMARKER_PID", FILL)
-    _box(ax, 5.4, 3.3, 2.35, 1.1, "Observeur /app\nid=16, mode=1\nioctl_injector", FILL, GREEN)
-    _box(ax, 8.0, 3.3, 2.2, 1.1, "Firecracker\ncfg + campagne\nsocket API", FILL)
+    _legend_h(
+        ax,
+        0.22,
+        8.38,
+        [
+            (PLAIN_F, INK, "déjà dans GOODKIT"),
+            (NEW_F, NEW_E, "ajouté (ce travail)"),
+            (GUEST_F, GUEST_E, "cible / payload"),
+            (OBS_F, OBS_E, "observeur"),
+        ],
+    )
 
-    _box(ax, 0.55, 1.65, 2.7, 1.1, "UAPI\nIOCTL nr=21\nobserver_use_case_args", FILL, BLUE)
-    _box(ax, 3.7, 1.65, 2.8, 1.1, "Transporteur\ncopy_from_user\nswitch case 21", FILL, BLUE)
-    _box(ax, 6.95, 1.65, 2.9, 1.1, "Walker noyau\nuse_case_singularity.c", FILL, GOLD)
+    _frame(ax, 0.18, 0.88, 13.04, 7.28, "Firecracker  —  un processus VMM (GOODKIT)", lw=1.35)
 
-    _box(ax, 1.2, 0.2, 3.5, 1.0, "STEP1  for_each_process_in_target", "#E6F4EC")
-    _box(ax, 5.5, 0.2, 3.7, 1.0, "STEP2  scan_modules_for_singularity", "#EEF3FA")
+    _frame(
+        ax, 0.38, 4.55, 6.22, 3.35,
+        "Observeur  (guest, 2 GiB, observer.ext4)",
+        fc=OBS_F, ec=OBS_E, ls="--", radius=0.05,
+    )
+    _comp(
+        ax, 0.55, 6.05, 2.88, 1.50,
+        "ObserverModule  (fourni)\n/app  ioctl_injector\nid=16   mode=1   pid=0\nsleep 4 s  puis IOCTL",
+        fc=USER_F, ec=USER_E, fs=6.6,
+    )
+    _comp(
+        ax, 3.55, 6.05, 2.88, 1.50,
+        "RequestParserObserver\nobserver_use_case_args\nuse_case_id · mode · flags",
+        fc=HELP_F, ec=HELP_E, fs=6.6,
+    )
+    _arrow(ax, 3.43, 6.80, 3.55, 6.80, text="uses")
+    _comp(
+        ax, 0.55, 4.75, 5.88, 1.15,
+        "TransporterFrontend   « interface »   IOCTL nr=21\nvirtio_observer  côté observeur",
+        fc=NEW_F, ec=NEW_E, fs=7.0,
+    )
+    _arrow(ax, 3.48, 6.05, 3.48, 5.90)
 
-    def arrow(x1, y1, x2, y2):
-        ax.add_patch(
-            FancyArrowPatch(
-                (x1, y1),
-                (x2, y2),
-                arrowstyle="-|>",
-                mutation_scale=11,
-                lw=1.15,
-                color=NAVY,
-            )
-        )
+    _frame(ax, 6.82, 4.55, 6.18, 3.35, "VMM  (espace utilisateur Firecracker)", fc=WHITE, radius=0.05)
+    _comp(ax, 7.00, 6.05, 2.78, 1.50, "VMObserver\n(existant GOODKIT)", fc=OTHER_F, ec=OTHER_E, fs=6.8)
+    _comp(ax, 10.00, 6.05, 2.80, 1.50, "TransportController\nhandle_request", fc=OTHER_F, ec=OTHER_E, fs=6.8)
+    _comp(
+        ax, 7.00, 4.75, 5.80, 1.15,
+        "TransporterBackend   (ajouté)\ncopy_from_user  ·  switch (nr) case 21",
+        fc=NEW_F, ec=NEW_E, fs=7.0,
+    )
+    _arrow(ax, 9.88, 6.80, 10.00, 6.80)
+    _arrow(ax, 9.90, 6.05, 9.90, 5.90)
 
-    for x in (2.55, 5.15, 7.75):
-        arrow(x, 3.85, x + 0.24, 3.85)
-    arrow(1.9, 3.3, 1.9, 2.75)
-    arrow(3.25, 2.2, 3.7, 2.2)
-    arrow(6.5, 2.2, 6.95, 2.2)
-    arrow(8.4, 1.65, 7.35, 1.2)
-    arrow(7.4, 1.65, 2.95, 1.2)
-    save(fig, out)
+    _channel_h(ax, 6.43, 7.00, 5.32, "canal transporteur  nr=21")
+
+    _frame(
+        ax, 0.38, 1.10, 6.22, 3.20,
+        "Cible  (1 GiB, linux-6.18, guest-bloated.ext4)",
+        fc=GUEST_F, ec=GUEST_E, radius=0.05,
+    )
+    _comp(ax, 0.55, 2.35, 1.90, 1.55, "init.sh\ninsmod /singularity.ko\nMARKER_PID", fc=PLAIN_F, fs=6.6)
+    _comp(ax, 2.55, 2.35, 1.90, 1.55, "Program\nsleep → sg_marker\npid 399  (prctl)", fc=PLAIN_F, fs=6.6)
+    _comp(
+        ax, 4.55, 2.35, 1.88, 1.55,
+        "singularity.ko\ngetdents, kill -59\nlist_del @ 5000 ms",
+        fc=NEW_F, ec=NEW_E, fs=6.5, weight="bold",
+    )
+    _comp(
+        ax, 0.55, 1.28, 5.88, 0.92,
+        "/proc : pid filtré après hide     ·     task_struct : encore chaîné\nmodules : listé jusqu'à list_del (~5 s)",
+        fc=WHITE, fs=6.4,
+    )
+
+    _frame(
+        ax, 6.82, 1.10, 6.18, 3.20,
+        "Walker noyau observeur  —  use_case_singularity.c",
+        fc=WHITE, radius=0.05,
+    )
+    _comp(
+        ax, 7.00, 2.55, 5.82, 1.35,
+        "obs_qrspin_lock (tasklist_lock)   puis   for_each_process_in_target\nne lit pas /proc   ·   compare l'élément au marqueur sg_marker",
+        fc=NEW_F, ec=NEW_E, fs=6.5,
+    )
+    _comp(
+        ax, 7.00, 1.28, 2.78, 1.12,
+        "STEP1\nHIDDEN_MARKER_FOUND\npid dans task_struct",
+        fc=HELP_F, ec=HELP_E, fs=6.5, weight="bold",
+    )
+    _comp(
+        ax, 10.00, 1.28, 2.80, 1.12,
+        "STEP2\nscan_modules_for_singularity\nDETECTED name=singularity",
+        fc=OBS_F, ec=OBS_E, fs=6.4, weight="bold",
+    )
+    _arrow(ax, 9.78, 1.84, 10.00, 1.84, text="si marqueur")
+    ax.annotate(
+        "",
+        xy=(6.60, 1.90),
+        xytext=(6.82, 1.90),
+        arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.1, mutation_scale=9),
+        zorder=5,
+    )
+    ax.text(6.71, 2.08, "lecture\ntask_struct / modules", ha="center", va="bottom", fontsize=6.2, color=INK, zorder=6)
+
+    _rect(ax, 0.18, 0.14, 13.04, 0.58, fc=GREY_F, ec=INK, lw=1.05)
+    ax.text(
+        6.70, 0.43,
+        "Linux hôte  ·  KVM (non modifié)  ·  politique ObserverAfterTarget",
+        ha="center", va="center", fontsize=8.0, color=INK,
+    )
+    _arrow(ax, 6.70, 0.88, 6.70, 0.72)
+
+    save_schema(fig, out)
+
+
+def fig_chaine(out: Path) -> None:
+    """Figure 9 — banc expérimental, style VMM / observeur GOODKIT."""
+    fig, ax = _schema((13.15, 8.35), (0, 13.15), (0, 8.35))
+
+    _legend_h(
+        ax, 0.25, 8.05,
+        [
+            (NEW_F, NEW_E, "ajouté (ce travail)"),
+            (GUEST_F, GUEST_E, "cible"),
+            (OBS_F, OBS_E, "observeur"),
+            (PLAIN_F, INK, "déjà dans GOODKIT"),
+        ],
+    )
+
+    _comp(ax, 0.25, 7.12, 3.55, 0.72, "cfg_singularity.yml\n1024 MiB + 2048 MiB · noyau 6.18", fc=NEW_F, ec=NEW_E, fs=6.8)
+    _comp(ax, 4.15, 7.12, 4.20, 0.72, "run_singularity_campaign.sh\ntimeout --foreground · stdin fermé · pas --no-api", fc=NEW_F, ec=NEW_E, fs=6.8)
+    _comp(ax, 8.70, 7.12, 4.15, 0.72, "socket API Firecracker\nObserverAfterTarget", fc=PLAIN_F, fs=6.8)
+    _arrow(ax, 3.80, 7.48, 4.15, 7.48)
+    _arrow(ax, 8.35, 7.48, 8.70, 7.48)
+    _arrow(ax, 6.25, 7.12, 6.25, 6.90)
+
+    _frame(ax, 0.22, 1.55, 12.70, 5.35, "VMM   Firecracker  (un seul processus, espace utilisateur)", lw=1.35, radius=0.05)
+
+    _frame(ax, 0.48, 3.55, 5.72, 3.05, "Cible", fc=GUEST_F, ec=GUEST_E, radius=0.08)
+    _comp(
+        ax, 0.68, 4.85, 5.32, 1.35,
+        "linux-6.18  ·  guest-bloated.ext4  ·  1024 MiB\ninsmod /singularity.ko\nhide (kill -59)  ·  ps /proc  ·  guest ready",
+        fc=WHITE, fs=7.0,
+    )
+    _comp(
+        ax, 0.68, 3.75, 5.32, 0.95,
+        "Payload usecase/singularity/\ngetdents · kill · list_del @ 5 s",
+        fc=NEW_F, ec=NEW_E, fs=6.7,
+    )
+
+    _frame(ax, 6.95, 3.55, 5.72, 3.05, "Observeur", fc=OBS_F, ec=OBS_E, ls="--", lw=1.25, radius=0.08)
+    _comp(
+        ax, 7.15, 4.85, 5.32, 1.35,
+        "linux-6.18  ·  observer.ext4  ·  2048 MiB\nmmap RAM cible (1 GiB)  ·  /app\nUSE_CASE_ROOTKIT_SINGULARITY  0  1",
+        fc=WHITE, fs=7.0,
+    )
+    _comp(
+        ax, 7.15, 3.75, 5.32, 0.95,
+        "IOCTL nr=21  après sleep 4 s\nwalker STEP1 puis STEP2",
+        fc=NEW_F, ec=NEW_E, fs=6.7,
+    )
+
+    _bidir(ax, 6.20, 6.95, 5.08, "membrane  (RAM cible)")
+
+    _frame(ax, 0.48, 1.75, 12.20, 1.55, "Services VMM", fc=WHITE, radius=0.04)
+    _comp(ax, 0.68, 1.95, 2.75, 0.95, "émulation\npériphériques / virtio", fc=OBS_F, ec=OBS_E, fs=6.7)
+    _comp(ax, 3.58, 1.95, 2.75, 0.95, "émulation I/O", fc=OBS_F, ec=OBS_E, fs=6.7)
+    _comp(ax, 6.48, 1.95, 2.75, 0.95, "autres services\n(existant GOODKIT)", fc=PLAIN_F, fs=6.7)
+    _comp(ax, 9.38, 1.95, 3.08, 0.95, "gestion observeur", fc=GREY_F, ec="#5D6D7E", fs=6.8, ls="--")
+
+    _arrow(ax, 3.34, 3.55, 3.34, 2.90)
+    _arrow(ax, 9.81, 3.55, 9.81, 2.90)
+
+    ax.plot([0.22, 12.92], [1.38, 1.38], color=INK, ls=":", lw=1.1, zorder=2)
+    ax.text(0.35, 1.42, "espace noyau hôte", ha="left", va="bottom", fontsize=6.6, color=INK)
+
+    _rect(ax, 0.22, 0.20, 12.70, 0.98, fc=WHITE, ec=INK, lw=1.15)
+    ax.text(6.57, 0.69, "KVM", ha="center", va="center", fontsize=11, fontweight="bold", color=INK)
+    _arrow(ax, 6.57, 1.75, 6.57, 1.18)
+
+    save_schema(fig, out)
 
 
 def fig_boot(out: Path, data: dict) -> None:
@@ -241,25 +513,120 @@ def fig_boot(out: Path, data: dict) -> None:
 
 
 def fig_step12(out: Path, data: dict) -> None:
-    fig, ax = plt.subplots(figsize=(9.6, 3.4))
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 3.2)
-    ax.axis("off")
-    ax.set_title("Méthode observeur : comparaison puis attribution", loc="left", fontsize=12, pad=4)
-    boxes = [
-        (0.2, 1.0, 2.2, 1.4, "1. Élément\npid dans /proc", FILL),
-        (2.7, 1.0, 2.3, 1.4, "2. Modification\nkill -59", "#F8E8E8"),
-        (5.3, 1.0, 2.2, 1.4, "STEP1\ntask_struct\nencore là", "#E6F4EC"),
-        (7.8, 1.0, 2.0, 1.4, "STEP2\nmodule\nsingularity", "#EEF3FA"),
-    ]
-    for x, y, w, h, text, fc in boxes:
-        _box(ax, x, y, w, h, text, fc)
-    for x in (2.4, 5.0, 7.5):
-        ax.annotate("", xy=(x + 0.28, 1.7), xytext=(x, 1.7), arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1.2))
+    """Figure 17 — protocole STEP1/STEP2, style flux d'observation GOODKIT."""
+    fig, ax = _schema((13.20, 9.15), (0, 13.20), (0, 9.15))
+
+    pid = data["pid"]
     ok1 = "oui" if data["step1"] else "non"
     ok2 = "oui" if data["step2"] else "non"
-    ax.text(6.4, 0.35, f"Campagne de référence : STEP1 = {ok1}, STEP2 = {ok2}, {data['nproc']} processus VMI.", fontsize=8.5, color=GREY)
-    save(fig, out)
+    nproc = data["nproc"]
+    t_ms = data["target_us"] / 1000.0
+    o_ms = data["observer_us"] / 1000.0
+
+    _legend_h(
+        ax, 0.25, 8.78,
+        [
+            (GUEST_F, GUEST_E, "vue in-guest (/proc)"),
+            (OBS_F, OBS_E, "vue VMI (observeur)"),
+            (HELP_F, HELP_E, "STEP1 comparaison"),
+            (NEW_F, NEW_E, "STEP2 attribution"),
+        ],
+    )
+
+    _frame(ax, 0.22, 0.70, 6.28, 7.88, "Cible  —  vue in-guest", fc=GUEST_F, ec=GUEST_E, radius=0.05)
+    _frame(ax, 6.70, 0.70, 6.28, 7.88, "Observeur  —  vue VMI", fc=OBS_F, ec=OBS_E, ls="--", radius=0.05)
+
+    ax.scatter([3.36], [8.12], s=42, color=INK, zorder=6)
+    ax.scatter([9.84], [8.12], s=42, color=INK, zorder=6)
+    ax.text(3.56, 8.12, "start", fontsize=6.5, va="center", color=INK)
+    ax.text(10.04, 8.12, "start", fontsize=6.5, va="center", color=INK)
+
+    _comp(ax, 0.45, 7.15, 5.82, 0.70, f"Construction microVM   {t_ms:.1f} ms   ·   1024 MiB", fc=WHITE, fs=7.0)
+    _comp(ax, 6.93, 7.15, 5.82, 0.70, f"Construction microVM   {o_ms:.1f} ms   ·   2048 MiB", fc=WHITE, fs=7.0)
+    _arrow(ax, 3.36, 8.05, 3.36, 7.85)
+    _arrow(ax, 9.84, 8.05, 9.84, 7.85)
+
+    _comp(
+        ax, 0.45, 6.18, 5.82, 0.80,
+        "insmod /singularity.ko\ntaint noyau  ·  vermagic 6.18.0  ·  279 Ko",
+        fc=USER_F, ec=USER_E, fs=6.8,
+    )
+    _comp(ax, 6.93, 6.18, 5.82, 0.80, "sleep 4 s\n(avant list_del du module, ~5 s)", fc=WHITE, fs=7.0)
+    _arrow(ax, 3.36, 7.15, 3.36, 6.98)
+    _arrow(ax, 9.84, 7.15, 9.84, 6.98)
+
+    _comp(
+        ax, 0.45, 5.22, 5.82, 0.80,
+        f"1. Élément d'état\npid {pid} présent dans /proc   (MARKER_COMM_BEFORE)",
+        fc=WHITE, fs=6.8,
+    )
+    _comp(
+        ax, 6.93, 5.22, 5.82, 0.80,
+        "mmap de la RAM cible (1 GiB)\npas de dump hors ligne",
+        fc=WHITE, fs=6.8,
+    )
+    _arrow(ax, 3.36, 6.18, 3.36, 6.02)
+    _arrow(ax, 9.84, 6.18, 9.84, 6.02)
+
+    _comp(
+        ax, 0.45, 4.20, 5.82, 0.85,
+        f"2. Modification   kill -59\ngetdents retire {pid} de /proc   ·   MARKER_PROC_AFTER=hidden",
+        fc=USER_F, ec=USER_E, fs=6.7,
+    )
+    _comp(
+        ax, 6.93, 4.20, 5.82, 0.85,
+        "/app USE_CASE_ROOTKIT_SINGULARITY 0 1\nIOCTL nr=21  ·  mode 1  ·  pid heuristique 0",
+        fc=NEW_F, ec=NEW_E, fs=6.7,
+    )
+    _arrow(ax, 3.36, 5.22, 3.36, 5.05)
+    _arrow(ax, 9.84, 5.22, 9.84, 5.05)
+
+    dia = Polygon(
+        [(9.84, 3.95), (11.40, 3.48), (9.84, 3.01), (8.28, 3.48)],
+        closed=True, facecolor=WHITE, edgecolor=INK, lw=1.05, zorder=4,
+    )
+    ax.add_patch(dia)
+    ax.text(9.84, 3.48, f"pid {pid} dans\ntask_struct ?", ha="center", va="center", fontsize=6.6, color=INK, zorder=5)
+    _arrow(ax, 9.84, 4.20, 9.84, 3.95)
+    ax.text(10.08, 3.18, "oui", fontsize=6.5, color=INK)
+
+    _comp(
+        ax, 0.45, 2.95, 5.82, 1.05,
+        f"/proc  :  pid {pid} absent\nps / pgrep ne voient plus sg_marker\n(le sleep existe toujours dans le scheduler)",
+        fc=WHITE, fs=6.6,
+    )
+    _arrow(ax, 3.36, 4.20, 3.36, 4.00)
+    _arrow(ax, 6.27, 3.48, 8.28, 3.48, text="cross-view")
+
+    _comp(
+        ax, 6.93, 2.05, 5.82, 0.82,
+        f"STEP1  for_each_process_in_target\nHIDDEN_MARKER_FOUND pid={pid}  ·  comm=sg_marker",
+        fc=HELP_F, ec=HELP_E, fs=6.6, weight="bold",
+    )
+    _arrow(ax, 9.84, 3.01, 9.84, 2.87)
+
+    _comp(
+        ax, 0.45, 1.00, 5.82, 1.20,
+        "list_del du module vers t ≈ 5 s\nfenêtre STEP2 fermée ensuite\nreset dmesg  ·  socket 8081  ·  eBPF  : hors walker",
+        fc=WHITE, fs=6.6,
+    )
+    _arrow(ax, 3.36, 2.95, 3.36, 2.20)
+
+    _comp(
+        ax, 6.93, 1.00, 5.82, 0.88,
+        "STEP2  scan_modules_for_singularity\nDETECTED module name=singularity",
+        fc=NEW_F, ec=NEW_E, fs=6.6, weight="bold",
+    )
+    _arrow(ax, 9.84, 2.05, 9.84, 1.88)
+
+    ax.text(
+        6.60, 0.32,
+        f"Campagne de référence : STEP1 = {ok1},  STEP2 = {ok2},  {nproc} processus VMI,  "
+        f"console cible {data['bytes_target']} octets.",
+        ha="center", va="center", fontsize=7.4, color=INK,
+    )
+
+    save_schema(fig, out)
 
 
 def main() -> None:
@@ -279,6 +646,7 @@ def main() -> None:
     fig_crossview(out / "diag_crossview.png", data)
     fig_surfaces(out / "diag_surfaces.png")
     fig_integration(out / "diag_integration.png")
+    fig_chaine(out / "diag_chaine.png")
     fig_boot(out / "diag_boot.png", data)
     fig_step12(out / "diag_step12.png", data)
     print("pid", data["pid"], "nproc", data["nproc"], "target_ms", data["target_us"] / 1000)

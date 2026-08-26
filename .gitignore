@@ -21,6 +21,23 @@ result
 .vscode/
 *.code-workspace
 
+# Brouillons / exports image non versionnés
+ChatGPT*.png
+fig_jury_*_full.png
+rapport_goodkit_singularity_revise.*
+
+# Journaux de campagnes intermédiaires
+documents/rapports/campagne_2026-08-23_soir*/
+documents/rapports/campagne_2026-08-23_soir2*/
+documents/rapports/campagne_2026-08-23_soir3*/
+documents/rapports/campagne_2026-08-23_soir4*/
+documents/rapports/campagne_2026-08-23_soir5*/
+documents/rapports/campagne_2026-08-24_captures/
+documents/rapports/campagne_2026-08-24_step12/
+documents/rapports/campagne_protocol_B_2026-08-25_165051/
+documents/rapports/*.log
+documents/rapports/wait_gen_report.log
+
 # Artefacts de build égarés à la racine
 /.Module.symvers.cmd
 /.modules.order.cmd

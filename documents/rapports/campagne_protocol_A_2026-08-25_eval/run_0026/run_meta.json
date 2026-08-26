@@ -1,0 +1,32 @@
+{
+  "run_dir": "/home/bala/goodkit-singularity/documents/rapports/campagne_protocol_A_2026-08-25_eval/run_0026",
+  "parsed_at": "2026-08-25T18:07:45",
+  "alive": true,
+  "guest_ready": true,
+  "target_bytes": 17854,
+  "observer_bytes": 22579,
+  "campaign_profile": "control",
+  "observer_sleep_sec": 4,
+  "marker_pid": null,
+  "marker_proc_hidden": false,
+  "insmod_singularity": false,
+  "step1": false,
+  "step2": false,
+  "step2_module_detected": false,
+  "step2_failed_hide": false,
+  "processes_enumerated": 49,
+  "wall_time_ms": 160181,
+  "timings": {
+    "sleep_start": "1787677507.",
+    "sleep_end": "1787677511.",
+    "app_start": "1787677511.",
+    "app_end": "1787677511."
+  },
+  "run_id": "26",
+  "label": "A_control_negatif",
+  "exit_code": "124",
+  "observer_sleep": "4",
+  "target_mem_mib": "1024",
+  "observer_mem_mib": "2048",
+  "vcpu_count": "1"
+}

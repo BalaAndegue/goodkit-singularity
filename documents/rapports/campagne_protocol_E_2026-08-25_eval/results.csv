@@ -1,0 +1,5 @@
+run_id,label,campaign_profile,observer_sleep_sec,target_mem_mib,observer_mem_mib,vcpu_count,alive,guest_ready,step1,step2,step2_module_detected,marker_pid,marker_proc_hidden,processes_enumerated,wall_time_ms,target_bytes,observer_bytes,exit_code
+1,E_ref,singularity,4,1024,2048,1,True,True,True,True,True,401,True,51,160218,18476,23366,124
+2,E_lowmem,singularity,4,512,768,1,True,True,True,True,True,401,True,51,160214,18465,23346,124
+3,E_vcpu2,singularity,4,1024,2048,2,True,True,True,True,True,412,True,58,160186,19028,23910,124
+4,E_load,load,4,1024,2048,1,True,True,True,True,True,403,True,53,160195,18475,23366,124

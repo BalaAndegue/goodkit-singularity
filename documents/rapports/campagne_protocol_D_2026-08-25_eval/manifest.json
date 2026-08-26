@@ -1,0 +1,9 @@
+{
+  "protocol": "D",
+  "created_at": "2026-08-26T04:25:02",
+  "parameters": {
+    "N": "10",
+    "profile": "singularity",
+    "observer_sleep": "4"
+  }
+}

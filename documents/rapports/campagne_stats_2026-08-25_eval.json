@@ -1,0 +1,10 @@
+{
+  "tag": "2026-08-25_eval",
+  "protocols": {
+    "A": "/home/bala/goodkit-singularity/documents/rapports/campagne_protocol_A_2026-08-25_eval",
+    "B": "/home/bala/goodkit-singularity/documents/rapports/campagne_protocol_B_2026-08-25_eval",
+    "C": "/home/bala/goodkit-singularity/documents/rapports/campagne_protocol_C_2026-08-25_eval",
+    "D": "/home/bala/goodkit-singularity/documents/rapports/campagne_protocol_D_2026-08-25_eval",
+    "E": "/home/bala/goodkit-singularity/documents/rapports/campagne_protocol_E_2026-08-25_eval"
+  }
+}

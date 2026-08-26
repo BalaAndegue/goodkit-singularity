@@ -1,0 +1,10 @@
+{
+  "protocol": "C",
+  "created_at": "2026-08-25T19:38:39",
+  "parameters": {
+    "reps": "20",
+    "sleep_min": "1",
+    "sleep_max": "8",
+    "profile": "singularity"
+  }
+}
